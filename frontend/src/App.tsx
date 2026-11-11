@@ -42,7 +42,10 @@ function App() {
   const [page, setPage] = useState<Page>(() =>
     isResetPasswordPath()
       ? 'reset-password'
-      : 'home'
+      : new URLSearchParams(window.location.search)
+          .get('page') === 'conferences'
+        ? 'conferences'
+        : 'home'
   )
   const [resetToken, setResetToken] = useState(() =>
     new URLSearchParams(window.location.search).get('token') || ''
@@ -51,6 +54,10 @@ function App() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [notice, setNotice] = useState('')
   const [user, setUser] = useState<User | null>(null)
+  const [pendingConference, setPendingConference] = useState(
+    () => new URLSearchParams(window.location.search)
+      .get('page') === 'conferences'
+  )
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [displayName, setDisplayName] = useState('')
@@ -64,6 +71,8 @@ function App() {
     let active = true
 
     async function restoreSession() {
+      let sessionAuthenticated = false
+
       try {
         const response = await fetch(apiPath('auth/browser-me'), {
           credentials: 'same-origin',
@@ -74,16 +83,28 @@ function App() {
           const data: AuthResponse = await response.json()
 
           if (active && data.user) {
+            sessionAuthenticated = true
             setUser(data.user)
             if (!isResetPasswordPath()) {
-              setPage('dashboard')
+              setPage(current =>
+                current === 'conferences'
+                  ? 'conferences'
+                  : 'dashboard'
+              )
             }
           }
         }
       } catch {
         // A temporary connection failure does not establish a session.
       } finally {
-        if (active) setCheckingSession(false)
+        if (active) {
+          setPage(current =>
+            current === 'conferences' && !sessionAuthenticated
+              ? 'login'
+              : current
+          )
+          setCheckingSession(false)
+        }
       }
     }
 
@@ -97,6 +118,7 @@ function App() {
     setNotice('')
 
     if (destination === 'conferences' && !user) {
+      setPendingConference(true)
       setPage('login')
       return
     }
@@ -295,7 +317,8 @@ function App() {
 
       setUser(data.user)
       setPassword('')
-      setPage('dashboard')
+      setPage(pendingConference ? 'conferences' : 'dashboard')
+      setPendingConference(false)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in.')
     } finally {
