@@ -1,0 +1,30 @@
+# Dependencies and build output
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+
+# Secrets and environment configuration
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/id_rsa
+**/id_ed25519
+
+# Local data and logs
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.log
+
+# Historical temporary backups
+**/*.before-*
+**/*~
+
+# Editor files
+**/.DS_Store
+**/.vscode/
+**/.idea/

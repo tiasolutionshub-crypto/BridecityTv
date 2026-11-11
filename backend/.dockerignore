@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.*
+.bcc-test-password
+.git
+.gitignore
+*.backup
+*.pre-*-backup
+*.step*-backup
+*.log
+npm-debug.log*

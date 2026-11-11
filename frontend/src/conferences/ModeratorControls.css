@@ -1,0 +1,63 @@
+
+.studio-moderator-controls {
+  margin-top: 20px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e6eaf1;
+  border-radius: 14px;
+  color: #142a4d;
+}
+
+.studio-moderator-controls h3 {
+  margin: 0 0 12px;
+}
+
+.studio-moderator-controls > p {
+  color: #58677c;
+  line-height: 1.6;
+}
+
+.studio-moderator-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.studio-moderator-action {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  background: #f5f7fb;
+  border: 1px solid #e6eaf1;
+  border-radius: 10px;
+}
+
+.studio-moderator-action strong {
+  display: block;
+  font-size: 14px;
+}
+
+.studio-moderator-action p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.studio-moderator-action button {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #64748b;
+  cursor: not-allowed;
+  align-self: flex-start;
+}
+
+@media (max-width: 600px) {
+  .studio-moderator-actions {
+    grid-template-columns: 1fr;
+  }
+}

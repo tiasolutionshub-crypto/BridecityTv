@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify Email | Bride City Connect</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      color: #17233c;
+    }
+    main {
+      background: white;
+      padding: 35px;
+      border-radius: 14px;
+      max-width: 420px;
+      width: 85%;
+      text-align: center;
+      box-shadow: 0 5px 25px #00000012;
+    }
+    button {
+      background: #183c77;
+      color: white;
+      border: 0;
+      padding: 13px 25px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #message {
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bride City Connect</h1>
+    <h2>Email Verification</h2>
+    <p>Confirm your email address to activate your account.</p>
+    <button id="verify">Verify My Email</button>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const button = document.getElementById('verify');
+    const message = document.getElementById('message');
+    const token = new URLSearchParams(location.search).get('token');
+
+    history.replaceState(null, '', location.pathname);
+
+    if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) {
+      button.disabled = true;
+      message.textContent = 'Invalid verification link.';
+    }
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      message.textContent = 'Verifying your email...';
+
+      try {
+        const response = await fetch('/connect-v2/api/v1/auth/verify-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token })
+        });
+
+        if (response.ok) {
+          message.textContent =
+            'Your email has been verified successfully. Your account is now active.';
+          button.textContent = 'Verified';
+        } else {
+          message.textContent =
+            'Verification failed. Your link may be invalid, expired or already used.';
+          button.disabled = false;
+        }
+      } catch {
+        message.textContent =
+          'Unable to connect to the server. Please try again.';
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

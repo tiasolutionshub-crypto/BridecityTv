@@ -1,0 +1,283 @@
+.conference-studio {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 36px 4% 60px;
+  color: #142a4d;
+}
+
+.studio-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.studio-eyebrow {
+  color: #a47831;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.studio-heading h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  margin: 12px 0;
+}
+
+.studio-heading p {
+  color: #58677c;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.studio-status {
+  background: #eef2f8;
+  border: 1px solid #cbd5e1;
+  border-radius: 24px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 22px;
+  align-items: start;
+}
+
+.studio-main {
+  min-width: 0;
+}
+
+.studio-stage {
+  aspect-ratio: 16 / 9;
+  position: relative;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #0b172b, #1c3557);
+  color: white;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.stage-content {
+  text-align: center;
+  padding: 24px;
+  max-width: 480px;
+}
+
+.stage-symbol {
+  width: 76px;
+  height: 76px;
+  border: 2px solid #d9b36a;
+  color: #e9bd67;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.stage-content h2 {
+  font-size: clamp(18px, 2.5vw, 28px);
+  margin: 0 0 12px;
+}
+
+.stage-content p {
+  color: #c6d2e2;
+  line-height: 1.6;
+}
+
+.stage-label {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  font-size: 12px;
+  color: #d9e2ef;
+}
+
+.studio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px;
+  margin-top: 14px;
+  background: white;
+  border: 1px solid #e6eaf1;
+  border-radius: 14px;
+}
+
+.studio-toolbar button {
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.studio-toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: .75;
+}
+
+.studio-information {
+  margin-top: 18px;
+  padding: 22px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #e6eaf1;
+}
+
+.studio-information h3 {
+  margin-top: 0;
+}
+
+.studio-information p {
+  color: #58677c;
+  line-height: 1.6;
+}
+
+.studio-sidebar {
+  min-height: 440px;
+  border: 1px solid #e6eaf1;
+  border-radius: 14px;
+  background: white;
+  overflow: hidden;
+}
+
+.studio-tabs {
+  display: flex;
+  border-bottom: 1px solid #e6eaf1;
+}
+
+.studio-tabs button {
+  flex: 1;
+  padding: 16px 8px;
+  border: 0;
+  background: transparent;
+  color: #58677c;
+  font-weight: 700;
+}
+
+.studio-tabs button.selected {
+  color: #142a4d;
+  border-bottom: 3px solid #d9b36a;
+}
+
+.studio-panel {
+  padding: 22px;
+}
+
+.studio-panel h3 {
+  margin: 0 0 12px;
+}
+
+.studio-panel p {
+  color: #58677c;
+  line-height: 1.6;
+}
+
+.studio-empty {
+  margin-top: 24px;
+  padding: 24px 14px;
+  background: #f5f7fb;
+  border-radius: 12px;
+  color: #64748b;
+  text-align: center;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .studio-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .studio-sidebar {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .conference-studio {
+    padding: 24px 3% 40px;
+  }
+
+  .stage-content {
+    padding: 16px;
+  }
+
+  .stage-content p {
+    font-size: 12px;
+  }
+
+  .stage-symbol {
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .stage-label {
+    font-size: 10px;
+    bottom: 8px;
+  }
+
+  .studio-toolbar {
+    padding: 12px;
+  }
+
+  .studio-toolbar button {
+    flex: 1 1 42%;
+  }
+}
+
+
+/* F035: Conference participation roles */
+
+.studio-role-reference {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e6eaf1;
+}
+
+.studio-role-reference h4 {
+  margin: 0 0 14px;
+  color: #142a4d;
+  font-size: 14px;
+}
+
+.studio-role-reference ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.studio-role-reference li {
+  padding: 10px 12px;
+  border: 1px solid #e6eaf1;
+  border-radius: 8px;
+  background: #f5f7fb;
+  color: #142a4d;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.studio-role-reference p {
+  margin-top: 14px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}

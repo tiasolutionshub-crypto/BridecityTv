@@ -1,0 +1,248 @@
+
+.connect-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.connect-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 22px max(5%, calc((100vw - 1250px) / 2));
+  background: #ffffff;
+  border-bottom: 1px solid #e6eaf1;
+}
+
+.connect-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #142a4d;
+}
+
+.brand-symbol {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #142a4d;
+  color: #e9bd67;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.connect-brand strong,
+.connect-brand small {
+  display: block;
+}
+
+.connect-brand strong {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.connect-brand small {
+  margin-top: 3px;
+  color: #8a6a32;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.connect-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.connect-header nav button {
+  border: 0;
+  background: transparent;
+  color: #273953;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.connect-header nav button:hover {
+  background: #edf2f9;
+}
+
+.primary-button,
+.connect-header nav .primary-button {
+  display: inline-block;
+  padding: 14px 24px;
+  border: 1px solid #142a4d;
+  border-radius: 9px;
+  background: #142a4d;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.primary-button:hover,
+.connect-header nav .primary-button:hover {
+  background: #254875;
+  color: #ffffff;
+}
+
+.secondary-button {
+  padding: 14px 24px;
+  border: 1px solid #c6cfdd;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #142a4d;
+  font-weight: 700;
+}
+
+.secondary-button:hover {
+  background: #eef2f8;
+}
+
+.connect-main {
+  flex: 1;
+  width: 100%;
+}
+
+.welcome-section {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 95px 5% 110px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.eyebrow {
+  color: #a47831;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.welcome-content h1,
+.placeholder-section h1 {
+  color: #142a4d;
+  font-size: clamp(38px, 5vw, 66px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+.welcome-content p,
+.placeholder-section p {
+  color: #58677c;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 610px;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.welcome-visual {
+  min-height: 360px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #142a4d, #244b7d);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  box-shadow: 0 24px 60px rgba(20, 42, 77, .16);
+}
+
+.visual-circle {
+  width: 190px;
+  height: 190px;
+  border: 2px solid #d9b36a;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #e9bd67;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: 6px;
+}
+
+.visual-label {
+  color: #e8edf6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.placeholder-section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.placeholder-section p {
+  margin: 0 auto 30px;
+}
+
+.connect-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 24px 5%;
+  background: #142a4d;
+  color: #d8e0ec;
+  font-size: 13px;
+}
+
+@media (max-width: 800px) {
+  .connect-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 5%;
+  }
+
+  .connect-header nav {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .connect-header nav button {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .welcome-section {
+    grid-template-columns: 1fr;
+    padding: 60px 6%;
+    gap: 35px;
+  }
+
+  .welcome-content h1,
+  .placeholder-section h1 {
+    letter-spacing: -1px;
+  }
+
+  .welcome-visual {
+    min-height: 280px;
+  }
+
+  .visual-circle {
+    width: 145px;
+    height: 145px;
+    font-size: 42px;
+  }
+
+  .connect-footer {
+    flex-direction: column;
+  }
+}
