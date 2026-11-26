@@ -10,6 +10,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 24px;
+  position: relative;
+  z-index: 20;
   padding: 22px max(5%, calc((100vw - 1250px) / 2));
   background: #ffffff;
   border-bottom: 1px solid #e6eaf1;
@@ -244,5 +246,321 @@
 
   .connect-footer {
     flex-direction: column;
+  }
+}
+
+
+/* Bride City Connect V2 — Development dashboard */
+
+.member-dashboard {
+  width: min(1160px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 80px;
+  text-align: left;
+}
+
+.dashboard-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.dashboard-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.15;
+  color: #142b50;
+}
+
+.dashboard-heading p,
+.dashboard-description {
+  color: #61718b;
+  line-height: 1.6;
+}
+
+.dashboard-role,
+.dashboard-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: #e9eff9;
+  color: #173765;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.dashboard-main,
+.dashboard-sidebar {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e0e6ef;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 8px 28px rgba(20, 43, 80, 0.045);
+  min-width: 0;
+}
+
+.dashboard-card h2 {
+  margin: 0 0 14px;
+  color: #142b50;
+  font-size: 20px;
+}
+
+.dashboard-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dashboard-card-heading h2 {
+  margin: 0;
+}
+
+.dashboard-invitation h2 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.dashboard-invitation p {
+  color: #61718b;
+  line-height: 1.6;
+}
+
+.dashboard-invitation form {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.dashboard-invitation label {
+  color: #243b5b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dashboard-invitation input {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #142b50;
+  font-size: 15px;
+}
+
+.dashboard-invitation input:focus {
+  outline: 2px solid #7da7ed;
+  outline-offset: 2px;
+}
+
+.dashboard-invitation button {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.dashboard-account {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  margin: 0;
+}
+
+.dashboard-account dt {
+  margin-top: 14px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.dashboard-account dd {
+  margin: 0;
+  color: #142b50;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-card .primary-button {
+  margin-top: 12px;
+}
+
+@media (max-width: 800px) {
+  .member-dashboard {
+    width: min(100% - 28px, 600px);
+    padding: 28px 0 60px;
+  }
+
+  .dashboard-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    padding: 22px;
+  }
+}
+
+
+/* Step 187: Embedded password visibility controls */
+.bcc-password-field {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.bcc-password-field input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bcc-password-eye {
+  position: absolute;
+  top: 50%;
+  right: 9px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.bcc-password-eye:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+
+/* BCC V2 adaptive application shell — Step 280 */
+
+.connect-app,
+.connect-main,
+.member-dashboard,
+.dashboard-layout,
+.dashboard-main,
+.dashboard-sidebar {
+  min-width: 0;
+}
+
+.connect-header {
+  flex-wrap: wrap;
+}
+
+.connect-brand {
+  min-width: 0;
+}
+
+.connect-header nav {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.connect-header nav button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-card,
+.dashboard-heading,
+.dashboard-card-heading {
+  min-width: 0;
+}
+
+.dashboard-card input,
+.dashboard-card select,
+.dashboard-card textarea {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .connect-header {
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  .connect-header nav {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .connect-header nav button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  .member-dashboard {
+    width: calc(100% - 24px);
+    padding: 24px 0 48px;
+  }
+
+  .dashboard-layout,
+  .dashboard-main,
+  .dashboard-sidebar {
+    gap: 16px;
+  }
+
+  .dashboard-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .dashboard-heading h1 {
+    font-size: clamp(26px, 7vw, 36px);
+  }
+
+  .welcome-section {
+    padding: 40px 16px 56px;
+    gap: 24px;
+  }
+
+  .welcome-content h1 {
+    font-size: clamp(30px, 8vw, 46px);
+    letter-spacing: -1px;
+  }
+
+  .welcome-content p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .welcome-actions > * {
+    max-width: 100%;
+  }
+
+  .connect-footer {
+    padding: 20px 16px;
   }
 }

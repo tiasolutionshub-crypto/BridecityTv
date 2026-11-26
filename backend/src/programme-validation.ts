@@ -109,6 +109,23 @@ export function validateProgrammeDraft(
       );
     }
 
+    const [yearPart, monthPart, dayPart] = value.split('T')[0]!.split('-');
+    const year = Number(yearPart);
+    const month = Number(monthPart);
+    const day = Number(dayPart);
+    const leapYear =
+      year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+    const daysInMonth = [
+      31, leapYear ? 29 : 28, 31, 30, 31, 30,
+      31, 31, 30, 31, 30, 31
+    ][month - 1];
+
+    if (!daysInMonth || day < 1 || day > daysInMonth) {
+      throw new InvalidProgrammeInputError(
+        `Invalid ${field}`
+      );
+    }
+
     const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) {

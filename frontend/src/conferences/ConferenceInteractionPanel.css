@@ -1,0 +1,70 @@
+.bcc-interactions {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid #d8e0ea;
+  border-radius: 14px;
+  background: #fff;
+  color: #142a4d;
+}
+
+.bcc-interactions header span {
+  color: #9b782b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.bcc-interactions header h3 {
+  margin: 3px 0 0;
+}
+
+.bcc-interactions article {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.bcc-interaction-heading strong,
+.bcc-interaction-heading span {
+  display: block;
+}
+
+.bcc-interaction-heading span {
+  margin-top: 4px;
+  color: #64748b;
+  text-transform: capitalize;
+  font-size: 12px;
+}
+
+.bcc-interactions fieldset {
+  display: grid;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+}
+
+.bcc-interactions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bcc-interactions button {
+  min-height: 42px;
+  margin-top: 10px;
+  border: 1px solid #9b782b;
+  border-radius: 8px;
+  background: #142a4d;
+  color: #fff;
+  font-weight: 700;
+}
+
+.bcc-interactions-empty,
+.bcc-interactions > p {
+  color: #64748b;
+  font-size: 13px;
+}

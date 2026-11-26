@@ -1,0 +1,221 @@
+/* Bride City Connect V2 — Development Conference Room */
+
+.bcc-live-room {
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e6eaf1;
+  border-radius: 16px;
+  color: #142a4d;
+}
+
+.bcc-live-room h2 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.5vw, 28px);
+}
+
+.bcc-live-room [role="status"] {
+  margin: 0 0 18px;
+  color: #58677c;
+  overflow-wrap: anywhere;
+}
+
+.bcc-live-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.bcc-live-stage > div {
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px;
+  background: #101c30;
+  border-radius: 14px;
+  color: #ffffff;
+}
+
+.bcc-live-stage h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.bcc-live-stage video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #080f1b;
+  border-radius: 9px;
+}
+
+.bcc-live-stage audio {
+  display: none;
+}
+
+.bcc-live-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid #e6eaf1;
+  border-radius: 12px;
+  background: #f5f7fb;
+}
+
+.bcc-live-toolbar button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #142a4d;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.bcc-live-toolbar button:hover:not(:disabled) {
+  background: #e8eef8;
+}
+
+.bcc-live-toolbar button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bcc-live-room ul {
+  padding-left: 22px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .bcc-live-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .bcc-live-room {
+    padding: 12px;
+    border-radius: 12px;
+  }
+
+  .bcc-live-stage {
+    gap: 10px;
+  }
+
+  .bcc-live-stage > div {
+    padding: 8px;
+  }
+
+  .bcc-live-toolbar {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .bcc-live-toolbar button {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+}
+
+/* F107B.218F adaptive video grid */
+
+.bcc-live-stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bcc-live-stage > div {
+  min-width: 0;
+}
+
+.bcc-live-stage > div:last-child > div {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 260px), 1fr)
+  );
+  gap: 12px;
+  align-items: start;
+}
+
+.bcc-live-stage > div:last-child > div > video {
+  width: 100% !important;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain !important;
+  background: #080f1b;
+}
+
+@media (min-width: 1100px) {
+  .bcc-live-stage > div:last-child > div {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 320px), 1fr)
+    );
+  }
+}
+
+@media (max-width: 600px) {
+  .bcc-live-stage > div:last-child > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+/* F107B.231F participant video tiles */
+
+.bcc-remote-participant-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #080f1b;
+  border: 1px solid #34445d;
+  border-radius: 12px;
+}
+
+.bcc-remote-participant-tile > video {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover !important;
+  object-position: center;
+  flex: 0 0 auto;
+  background: #080f1b;
+}
+
+.bcc-remote-participant-label {
+  display: block;
+  padding: 9px 12px;
+  overflow: hidden;
+  color: #ffffff;
+  background: #17263c;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .bcc-remote-participant-tile {
+    border-radius: 10px;
+  }
+
+  .bcc-remote-participant-label {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}

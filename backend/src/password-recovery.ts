@@ -17,7 +17,7 @@ export class InvalidPasswordResetError extends Error {
 
 export class InvalidNewPasswordError extends Error {
   constructor() {
-    super('Password must contain 12–128 characters');
+    super('Password must contain 8–128 characters');
     this.name = 'InvalidNewPasswordError';
   }
 }
@@ -123,7 +123,7 @@ export async function resetPassword(
 ): Promise<void> {
   if (
     typeof newPassword !== 'string' ||
-    newPassword.length < 12 ||
+    newPassword.length < 8 ||
     newPassword.length > 128
   ) {
     throw new InvalidNewPasswordError();

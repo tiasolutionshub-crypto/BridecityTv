@@ -1,0 +1,473 @@
+
+/* Bride City Connect V2 — Landscape Workspace */
+
+.conference-studio.conference-landscape {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 0;
+  width: min(100%, 1800px);
+  max-width: 1800px;
+  min-height: min(850px, 94vh);
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #151b26;
+  box-shadow: 0 22px 65px rgba(15,23,42,.2);
+}
+
+.conference-navigation-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 10px;
+  background: #181e29;
+  border-right: 1px solid #344052;
+}
+
+.conference-rail-brand {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 20px;
+  border-radius: 11px;
+  background: #3679e8;
+  color: white;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.conference-navigation-rail button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #a6b4c9;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.conference-navigation-rail button:hover,
+.conference-navigation-rail button:focus-visible {
+  background: #303d52;
+  color: #ffffff;
+}
+
+.conference-landscape-workspace {
+  min-width: 0;
+  background: #1b222e;
+}
+
+.conference-landscape .studio-heading {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid #354156;
+}
+
+.conference-landscape .studio-layout {
+  border: 0;
+  border-radius: 0;
+}
+
+@media (min-width: 1100px) {
+  .conference-landscape .studio-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+@media (max-width: 800px) {
+  .conference-studio.conference-landscape {
+    grid-template-columns: 52px minmax(0, 1fr);
+    min-height: 0;
+    border-radius: 12px;
+  }
+
+  .conference-navigation-rail {
+    padding: 14px 5px;
+    gap: 10px;
+  }
+
+  .conference-navigation-rail button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .conference-rail-brand {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+/* BCC LANDSCAPE REFINEMENT 164B */
+
+@media (min-width: 1100px) {
+  .conference-studio.conference-landscape {
+    width: min(100%, 1800px);
+    min-height: 780px;
+  }
+
+  .conference-landscape .studio-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .conference-landscape .studio-main {
+    gap: 14px;
+  }
+
+  .conference-landscape .bcc-live-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conference-landscape .bcc-live-stage > div:first-child {
+    padding: 10px;
+  }
+
+  .conference-landscape .bcc-live-stage > div:first-child video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: min(52vh, 600px);
+    object-fit: contain;
+  }
+
+  .conference-landscape
+  .bcc-live-stage > div:last-child > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .conference-landscape .studio-sidebar {
+    min-height: 650px;
+  }
+}
+
+.conference-landscape .studio-heading {
+  min-height: 96px;
+  padding: 18px 24px;
+}
+
+.conference-landscape .studio-heading h1 {
+  margin: 5px 0 7px;
+  font-size: clamp(22px, 2.3vw, 29px);
+}
+
+.conference-landscape .studio-heading p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.conference-landscape .studio-status {
+  font-size: 11px;
+  padding: 9px 13px;
+}
+
+.conference-landscape .bcc-live-toolbar {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  border-radius: 13px;
+}
+
+.conference-landscape .bcc-live-toolbar button {
+  min-width: 90px;
+  min-height: 43px;
+}
+
+.conference-landscape .studio-sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.conference-landscape .studio-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@media (max-width: 1099px) {
+  .conference-landscape .studio-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conference-landscape .studio-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .conference-landscape .studio-heading {
+    padding: 16px;
+  }
+
+  .conference-landscape .bcc-live-toolbar button {
+    min-width: 0;
+    flex: 1 1 calc(50% - 8px);
+  }
+}
+
+
+/* BCC STEP 166B SPLIT SIDEBAR */
+
+.conference-landscape .studio-split-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 650px;
+  max-height: 850px;
+  overflow: hidden;
+  background: #1f2937;
+}
+
+.conference-landscape .studio-participants-panel,
+.conference-landscape .studio-discussion-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.conference-landscape .studio-participants-panel {
+  flex: 1 1 45%;
+  border-bottom: 1px solid #3c485a;
+}
+
+.conference-landscape .studio-discussion-panel {
+  flex: 1 1 55%;
+}
+
+.conference-landscape .studio-split-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid #394557;
+}
+
+.conference-landscape .studio-split-heading h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 15px;
+}
+
+.conference-landscape .studio-split-heading span {
+  color: #93a4bd;
+  font-size: 11px;
+}
+
+.conference-landscape .studio-split-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.conference-landscape .studio-chat-composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #394557;
+}
+
+.conference-landscape .studio-chat-composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #46536a;
+  border-radius: 8px;
+  background: #303d50;
+  color: #e2e8f0;
+}
+
+.conference-landscape .studio-chat-composer button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #0e71eb;
+  color: white;
+}
+
+.conference-landscape .studio-chat-composer button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.conference-landscape .studio-details-drawer {
+  padding: 13px 16px;
+  border-top: 1px solid #394557;
+  color: #d8e3f1;
+  font-size: 12px;
+}
+
+.conference-landscape .studio-details-drawer summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.conference-landscape .studio-details-drawer p {
+  color: #a8b5c8;
+}
+
+@media (max-width: 1099px) {
+  .conference-landscape .studio-split-sidebar {
+    min-height: 560px;
+    max-height: none;
+  }
+}
+
+/* BCC STEP 172F PARTICIPANTS */
+
+.conference-landscape .studio-live-participants {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conference-landscape .studio-live-participants li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  border-radius: 9px;
+  background: #303d50;
+  color: #f1f5f9;
+  font-size: 12px;
+}
+
+.conference-landscape .studio-participant-avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #0e71eb;
+  color: white;
+  font-weight: 700;
+}
+
+.conference-landscape .studio-participant-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Step 557: Standard responsive conference viewports */
+
+/* Desktop: 1024px and above */
+@media (min-width: 1024px) {
+  .conference-landscape:not(.member-conference) .studio-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 300px);
+    gap: 12px;
+  }
+
+  .conference-landscape:not(.member-conference) .studio-main {
+    min-width: 0;
+  }
+}
+
+/* Tablet: 601px to 1023px */
+@media (min-width: 601px) and (max-width: 1023px) {
+  .conference-landscape:not(.member-conference) .studio-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conference-landscape:not(.member-conference) .studio-sidebar {
+    position: static;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Mobile: 600px and below */
+@media (max-width: 600px) {
+  .conference-studio.conference-landscape:not(.member-conference) {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .conference-landscape:not(.member-conference)
+  .conference-navigation-rail {
+    display: none;
+  }
+
+  .conference-landscape:not(.member-conference)
+  .studio-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px;
+    gap: 10px;
+  }
+
+  .conference-landscape:not(.member-conference)
+  .studio-main,
+  .conference-landscape:not(.member-conference)
+  .studio-sidebar {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Step 559: Preserve moderator navigation on mobile */
+@media (max-width: 600px) {
+  .conference-studio.conference-landscape:not(.member-conference) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .conference-landscape:not(.member-conference)
+  .conference-navigation-rail {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 4px;
+    padding: 8px;
+    box-sizing: border-box;
+    border-right: 0;
+    border-bottom: 1px solid #344052;
+  }
+
+  .conference-landscape:not(.member-conference)
+  .conference-rail-brand {
+    width: 36px;
+    height: 36px;
+    margin: 0;
+  }
+
+  .conference-landscape:not(.member-conference)
+  .conference-navigation-rail button {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .conference-landscape:not(.member-conference)
+  .conference-landscape-workspace {
+    width: 100%;
+    min-width: 0;
+  }
+}

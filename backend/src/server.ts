@@ -1,10 +1,33 @@
+import { registerAdminAuditRoutes } from './admin-audit-routes';
+import { registerModeratorApplicationRoutes } from './moderator-application-routes';
+import { registerAdminAccountRoutes } from './admin-account-routes';
+import { registerAdminRoleRoutes } from './admin-role-routes';
+import { registerAdminRoutes } from './admin-routes';
+import { registerConferenceTvSessionDiscoveryRoutes } from './conference-tv-session-discovery-routes';
+import { registerConferenceParticipantTvConsentRoutes } from './conference-participant-tv-consent-routes';
+import { registerConferenceParticipantTvSelectionRoutes } from './conference-participant-tv-selection-routes';
+import { synchronizeConferenceLifecycle } from './conference-auto-lifecycle';
+import { registerConferenceJoinRoutes } from './conference-join-routes';
+import { registerConferenceGroupMessageRoutes } from './conference-group-message-routes';
+import { registerConferenceInteractionRoutes } from './conference-interaction-routes';
+import { registerConferenceCallRoutes } from './conference-call-routes';
+import { registerMediaLibraryRoutes } from './media-library-routes';
+import { registerConferenceLifecycleRoutes } from './conference-lifecycle-routes';
+import { registerConferenceModerationRoutes } from './conference-moderation-routes';
+import { registerConferenceAdmissionRoutes } from './conference-admission-routes';
+import { registerConferenceGuestAdmissionRoutes } from './conference-guest-admission-routes';
+import { registerProgrammePublicationRoute } from './programme-publish-routes';
 import { registerProgrammeDraftListRoute } from './programme-draft-list-routes';
+import { registerProgrammeMineRoute } from './programme-mine-routes';
+import { registerProgrammeLifecycleRoutes } from './programme-lifecycle-routes';
+import { registerProgrammeScheduleRoutes } from './programme-schedule-routes';
 import 'dotenv/config';
 import Fastify from 'fastify';
 import { readFile } from 'node:fs/promises';
 import rateLimit from '@fastify/rate-limit';
 import cookie from '@fastify/cookie';
 import csrfProtection from '@fastify/csrf-protection';
+import multipart from '@fastify/multipart';
 import {
   SESSION_COOKIE_NAME,
   SESSION_COOKIE_OPTIONS,
@@ -13,6 +36,7 @@ import {
 import { checkDatabaseConnection, db } from './database';
 import { DuplicateEmailError } from './register-user';
 import { verifyEmailToken } from './email-verification';
+import { resendVerificationEmail } from './verification-resend-service';
 import { loginUser, InvalidLoginError } from './login-service';
 import { validateSession, revokeSession } from './session-service';
 import {
@@ -30,6 +54,13 @@ import { emailDelivery } from './email-delivery';
 import { registerProgrammeCreationRoute } from './programme-routes';
 import { registerProgrammeEditingRoute } from './programme-edit-routes';
 import { registerConferencePermissionRoute } from './conference-permission-routes';
+import { registerConferenceListRoute } from './conference-list-routes';
+import { registerLiveKitConferenceRoutes } from './livekit-conference-routes';
+import { registerConferenceTvConsentRoutes } from './conference-tv-consent-routes';
+import { registerConferenceTvControlRoutes } from './conference-tv-control-routes';
+import { registerConferenceTvConnectionVerificationRoutes } from './conference-tv-connection-verification-routes';
+import { registerTvDirectorStateRoutes } from './tv-director-state-routes';
+import { registerConferenceTvSessionPreparationRoutes } from './conference-tv-session-preparation-routes';
 import { registerInvitationRoutes } from './invitation-routes';
 
 const app = Fastify({
@@ -48,7 +79,24 @@ async function configureServer() {
   });
 
   await app.register(cookie);
-  await app.register(csrfProtection);
+  await app.register(csrfProtection, {
+    cookieOpts: {
+      signed: false,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production' || process.env.BCC_COOKIE_SECURE === 'true',
+      sameSite: 'lax',
+      path: process.env.BCC_CSRF_COOKIE_PATH || '/'
+    },
+    cookieKey:
+      process.env.BCC_CSRF_COOKIE_NAME || '_csrf'
+  });
+  await app.register(multipart, {
+    limits: {
+      fileSize: 2 * 1024 * 1024 * 1024,
+      files: 1,
+      fields: 20
+    }
+  });
 
   await app.register(rateLimit, {
     global: false,
@@ -56,10 +104,38 @@ async function configureServer() {
     timeWindow: '15 minutes'
   });
 
+  registerAdminRoutes(app);
+  registerAdminRoleRoutes(app);
+  registerAdminAccountRoutes(app);
+  registerModeratorApplicationRoutes(app);
+  registerAdminAuditRoutes(app);
   registerProgrammeCreationRoute(app);
   registerProgrammeDraftListRoute(app);
+  registerProgrammeMineRoute(app);
+  registerProgrammeLifecycleRoutes(app);
+  registerProgrammeScheduleRoutes(app);
   registerProgrammeEditingRoute(app);
+  registerProgrammePublicationRoute(app);
   registerConferencePermissionRoute(app);
+  registerConferenceAdmissionRoutes(app);
+  registerConferenceGuestAdmissionRoutes(app);
+  registerConferenceModerationRoutes(app);
+  registerConferenceLifecycleRoutes(app);
+  registerConferenceJoinRoutes(app);
+  registerConferenceGroupMessageRoutes(app);
+  registerConferenceInteractionRoutes(app);
+  registerConferenceCallRoutes(app);
+  registerMediaLibraryRoutes(app);
+  registerConferenceListRoute(app);
+  registerLiveKitConferenceRoutes(app);
+  registerConferenceTvConsentRoutes(app);
+  registerConferenceParticipantTvConsentRoutes(app);
+  registerConferenceParticipantTvSelectionRoutes(app);
+  registerConferenceTvControlRoutes(app);
+  registerConferenceTvConnectionVerificationRoutes(app);
+  registerTvDirectorStateRoutes(app);
+  registerConferenceTvSessionPreparationRoutes(app);
+  registerConferenceTvSessionDiscoveryRoutes(app);
   registerInvitationRoutes(app);
 
   app.get('/health', async () => {
@@ -72,13 +148,11 @@ async function configureServer() {
 
   app.get('/health/database', async (request, reply) => {
     try {
-      const connection = await checkDatabaseConnection();
+      await checkDatabaseConnection();
 
       return {
         status: 'ok',
-        service: 'bride-city-connect-v2',
-        database: connection?.current_database,
-        user: connection?.current_user
+        service: 'bride-city-connect-v2'
       };
     } catch (error) {
       request.log.error(error, 'Database health check failed');
@@ -91,16 +165,49 @@ async function configureServer() {
   });
 
   app.get('/api/v1/programmes', async (request, reply) => {
+    reply.header('Cache-Control', 'no-store');
+
     try {
+      const sessionToken =
+        request.cookies[SESSION_COOKIE_NAME];
+
+      const session = sessionToken
+        ? await validateSession(sessionToken)
+        : null;
+
+      const userId = session?.user.id ?? null;
+
       const result = await db.query(
-        `SELECT id, title, description, category,
-                starts_at, ends_at, timezone, capacity,
-                access_policy, admission_policy
-         FROM programmes
-         WHERE visibility = 'public'
-           AND status = 'published'
-         ORDER BY starts_at ASC, id ASC
-         LIMIT 100`
+        `SELECT
+           p.id,
+           p.title,
+           p.description,
+           p.category,
+           p.starts_at,
+           p.ends_at,
+           p.timezone,
+           p.capacity,
+           p.access_policy,
+           p.admission_policy
+         FROM public.programmes AS p
+         WHERE p.status = 'published'
+           AND (
+             p.visibility = 'public'
+             OR (
+               $1::uuid IS NOT NULL
+               AND EXISTS (
+                 SELECT 1
+                 FROM public.invitations AS i
+                 WHERE i.programme_id = p.id
+                   AND i.intended_user_id = $1::uuid
+                   AND i.status = 'accepted'
+                   AND i.accepted_at IS NOT NULL
+               )
+             )
+           )
+         ORDER BY p.starts_at ASC, p.id ASC
+         LIMIT 100`,
+        [userId]
       );
 
       return {
@@ -108,7 +215,10 @@ async function configureServer() {
         count: result.rowCount
       };
     } catch (error) {
-      request.log.error(error, 'Programme listing failed');
+      request.log.error(
+        { err: error },
+        'Programme listing failed'
+      );
 
       return reply.code(503).send({
         status: 'error',
@@ -550,6 +660,38 @@ async function configureServer() {
   );
 
   app.post(
+    '/api/v1/auth/resend-verification',
+    {
+      config: {
+        rateLimit: {
+          max: 3,
+          timeWindow: '15 minutes'
+        }
+      }
+    },
+    async (request, reply) => {
+      try {
+        await resendVerificationEmail(request.body);
+      } catch (error) {
+        request.log.error(
+          {
+            errorName:
+              error instanceof Error ? error.name : 'UnknownError'
+          },
+          'Verification resend processing failed'
+        );
+      }
+
+      return reply.code(202).send({
+        status: 'success',
+        message:
+          'If this address has an eligible pending account, ' +
+          'a verification email will be sent.'
+      });
+    }
+  );
+
+  app.post(
     '/api/v1/auth/register',
     {
       config: {
@@ -599,7 +741,7 @@ async function configureServer() {
             error.message === 'Email, display name and password are required' ||
             error.message === 'Invalid email address' ||
             error.message === 'Display name must contain 2–100 characters' ||
-            error.message === 'Password must contain 12–128 characters'
+            error.message === 'Password must contain 8–128 characters'
           )
         ) {
           return reply.code(400).send({
@@ -623,12 +765,84 @@ const host = process.env.HOST ?? '127.0.0.1';
 const port = Number(process.env.PORT ?? 3100);
 
 async function start() {
+  let poolCloseHookRegistered = false;
   try {
     await configureServer();
+    app.addHook('onClose', async () => {
+      await db.end();
+    });
+    poolCloseHookRegistered = true;
+    let lifecycleRunning = false;
+
+    const synchronize = async () => {
+      if (lifecycleRunning) return;
+
+      lifecycleRunning = true;
+
+      try {
+        const result = await synchronizeConferenceLifecycle();
+
+        if (result.opened > 0 || result.ended > 0) {
+          app.log.info(
+            result,
+            'Automatic conference lifecycle synchronized'
+          );
+        }
+      } catch (error) {
+        app.log.error(
+          error,
+          'Automatic conference lifecycle synchronization failed'
+        );
+      } finally {
+        lifecycleRunning = false;
+      }
+    };
+
+    const lifecycleDisabled =
+      process.env.BCC_DISABLE_CONFERENCE_LIFECYCLE === 'true';
+
+    if (!lifecycleDisabled) {
+      const lifecycleTimer = setInterval(
+        () => { void synchronize(); },
+        30000
+      );
+
+      lifecycleTimer.unref();
+
+      app.addHook('onClose', async () => {
+        clearInterval(lifecycleTimer);
+      });
+    }
+
     await app.listen({ host, port });
+
+    let shuttingDown = false;
+    const shutdown = async (signal: NodeJS.Signals) => {
+      if (shuttingDown) return;
+      shuttingDown = true;
+      app.log.info({ signal }, 'Backend graceful shutdown started');
+      try {
+        await app.close();
+      } catch (error) {
+        app.log.error(error, 'Backend graceful shutdown failed');
+        process.exitCode = 1;
+      }
+    };
+    process.once('SIGINT', () => { void shutdown('SIGINT'); });
+    process.once('SIGTERM', () => { void shutdown('SIGTERM'); });
+
+    if (!lifecycleDisabled) {
+      await synchronize();
+    }
   } catch (error) {
     app.log.error(error);
-    process.exit(1);
+    try {
+      await app.close();
+    } catch (closeError) {
+      app.log.error(closeError, 'Backend startup cleanup failed');
+    }
+    if (!poolCloseHookRegistered) await db.end();
+    process.exitCode = 1;
   }
 }
 

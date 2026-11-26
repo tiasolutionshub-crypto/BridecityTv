@@ -40,8 +40,8 @@ export function validateRegistration(
     throw new Error('Display name must contain 2–100 characters');
   }
 
-  if (password.length < 12 || password.length > 128) {
-    throw new Error('Password must contain 12–128 characters');
+  if (password.length < 8 || password.length > 128) {
+    throw new Error('Password must contain 8–128 characters');
   }
 
   return { email, displayName, password };

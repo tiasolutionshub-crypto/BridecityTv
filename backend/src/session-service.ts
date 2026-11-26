@@ -8,6 +8,7 @@ export interface AuthenticatedSession {
     email: string;
     displayName: string;
     status: string;
+    roles: string[];
   };
   expiresAt: Date;
 }
@@ -31,6 +32,7 @@ export async function validateSession(
     display_name: string;
     status: string;
     expires_at: Date;
+    roles: string[];
   }>(
     `SELECT
        s.id AS session_id,
@@ -38,7 +40,16 @@ export async function validateSession(
        u.email,
        u.display_name,
        u.status,
-       s.expires_at
+       s.expires_at,
+       COALESCE(
+         (
+           SELECT array_agg(pr.role ORDER BY pr.role)
+           FROM public.platform_roles AS pr
+           WHERE pr.user_id = u.id
+             AND pr.revoked_at IS NULL
+         ),
+         ARRAY[]::text[]
+       ) AS roles
      FROM public.user_sessions AS s
      JOIN public.users AS u ON u.id = s.user_id
      WHERE s.token_hash = $1
@@ -62,7 +73,8 @@ export async function validateSession(
       id: session.user_id,
       email: session.email,
       displayName: session.display_name,
-      status: session.status
+      status: session.status,
+      roles: session.roles
     },
     expiresAt: session.expires_at
   };

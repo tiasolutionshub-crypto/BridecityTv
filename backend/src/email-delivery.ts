@@ -26,47 +26,40 @@ export class EmailDeliveryNotConfiguredError extends Error {
   }
 }
 
-export const emailDelivery: EmailDeliveryService = {
-  async sendPasswordResetEmail(message): Promise<void> {
-    const host = process.env.SMTP_HOST;
-    const port = Number(process.env.SMTP_PORT);
-    const username = process.env.SMTP_USER;
-    const password = process.env.SMTP_PASSWORD;
-    const sender = process.env.SMTP_FROM;
-    const publicUrl = process.env.PUBLIC_APP_URL;
+function createEmailTransport() {
+  const host = process.env.SMTP_HOST;
+  const port = Number(process.env.SMTP_PORT);
+  const username = process.env.SMTP_USER;
+  const password = process.env.SMTP_PASSWORD;
+  const sender = process.env.SMTP_FROM;
+  const publicUrl = process.env.PUBLIC_APP_URL;
 
-    if (
-      !host ||
-      !Number.isInteger(port) ||
-      port < 1 ||
-      port > 65535 ||
-      !username ||
-      !password ||
-      !sender ||
-      !publicUrl
-    ) {
-      throw new EmailDeliveryNotConfiguredError();
-    }
+  if (
+    !host ||
+    !Number.isInteger(port) ||
+    port < 1 ||
+    port > 65535 ||
+    !username ||
+    !password ||
+    !sender ||
+    !publicUrl
+  ) {
+    throw new EmailDeliveryNotConfiguredError();
+  }
 
-    const appUrl = new URL(publicUrl);
+  const appUrl = new URL(publicUrl);
+  if (
+    appUrl.protocol !== 'https:' &&
+    !(appUrl.protocol === 'http:' &&
+      ['localhost', '127.0.0.1'].includes(appUrl.hostname))
+  ) {
+    throw new EmailDeliveryNotConfiguredError();
+  }
 
-    if (
-      appUrl.protocol !== 'https:' &&
-      !(appUrl.protocol === 'http:' &&
-        ['localhost', '127.0.0.1'].includes(appUrl.hostname))
-    ) {
-      throw new EmailDeliveryNotConfiguredError();
-    }
-
-    const baseUrl = appUrl.toString();
-    const resetUrl = new URL(
-      'reset-password',
-      baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'
-    );
-
-    resetUrl.searchParams.set('token', message.resetToken);
-
-    const transporter = nodemailer.createTransport({
+  return {
+    sender,
+    appUrl,
+    transporter: nodemailer.createTransport({
       host,
       port,
       secure: port === 465,
@@ -78,7 +71,20 @@ export const emailDelivery: EmailDeliveryService = {
       tls: {
         minVersion: 'TLSv1.2'
       }
-    });
+    })
+  };
+}
+
+export const emailDelivery: EmailDeliveryService = {
+  async sendPasswordResetEmail(message): Promise<void> {
+    const { appUrl, sender, transporter } = createEmailTransport();
+    const baseUrl = appUrl.toString();
+    const resetUrl = new URL(
+      'reset-password',
+      baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'
+    );
+
+    resetUrl.searchParams.set('token', message.resetToken);
 
     await transporter.sendMail({
       from: sender,
@@ -99,55 +105,12 @@ export const emailDelivery: EmailDeliveryService = {
     });
   },
   async sendVerificationEmail(message): Promise<void> {
-    const host = process.env.SMTP_HOST;
-    const port = Number(process.env.SMTP_PORT);
-    const username = process.env.SMTP_USER;
-    const password = process.env.SMTP_PASSWORD;
-    const sender = process.env.SMTP_FROM;
-    const publicUrl = process.env.PUBLIC_APP_URL;
-
-    if (
-      !host ||
-      !Number.isInteger(port) ||
-      port < 1 ||
-      port > 65535 ||
-      !username ||
-      !password ||
-      !sender ||
-      !publicUrl
-    ) {
-      throw new EmailDeliveryNotConfiguredError();
-    }
-
-    const appUrl = new URL(publicUrl);
-
-    if (
-      appUrl.protocol !== 'https:' &&
-      !(appUrl.protocol === 'http:' &&
-        ['localhost', '127.0.0.1'].includes(appUrl.hostname))
-    ) {
-      throw new EmailDeliveryNotConfiguredError();
-    }
-
+    const { appUrl, sender, transporter } = createEmailTransport();
     const verificationUrl = new URL('verify-email', appUrl.toString().endsWith('/') ? appUrl : appUrl.toString() + '/');
     verificationUrl.searchParams.set(
       'token',
       message.verificationToken
     );
-
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure: port === 465,
-      requireTLS: port !== 465,
-      auth: {
-        user: username,
-        pass: password
-      },
-      tls: {
-        minVersion: 'TLSv1.2'
-      }
-    });
 
     await transporter.sendMail({
       from: sender,

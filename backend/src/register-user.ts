@@ -94,7 +94,9 @@ export async function registerUserWithVerification(
       typeof error === 'object' &&
       error !== null &&
       'code' in error &&
-      error.code === '23505'
+      error.code === '23505' &&
+      'constraint' in error &&
+      error.constraint === 'users_email_ci_uq'
     ) {
       throw new DuplicateEmailError();
     }

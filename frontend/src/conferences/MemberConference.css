@@ -1,0 +1,354 @@
+/* Bride City Connect V2 — dedicated member conference layout */
+
+.conference-studio.member-conference {
+  display: block;
+  width: 100%;
+  max-width: 1280px;
+  min-width: 0;
+  min-height: 75vh;
+  margin: 24px auto;
+  padding: 32px;
+  box-sizing: border-box;
+  background: #111827;
+  color: #f9fafb;
+  border-radius: 18px;
+}
+
+.member-conference .conference-landscape-workspace {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.member-conference .studio-heading {
+  display: block;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.member-conference .studio-heading h1 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.2;
+  margin: 10px 0;
+  color: #ffffff;
+}
+
+.member-conference .studio-heading p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.member-conference .studio-main {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+}
+
+.member-conference .studio-main > * {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.member-conference .studio-main > section {
+  padding: 22px;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.member-conference .studio-main h2,
+.member-conference .studio-main h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.member-conference .studio-main p,
+.member-conference .studio-main li {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.member-conference .studio-main button {
+  min-height: 38px;
+  max-width: 100%;
+  font-size: 14px;
+  padding: 8px 12px;
+  white-space: normal;
+}
+
+.member-conference .studio-main ul {
+  padding-left: 18px;
+}
+
+.member-conference .studio-main li {
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .conference-studio.member-conference {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .member-conference .studio-main {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .member-conference .studio-main > section {
+    padding: 16px;
+  }
+}
+
+/* Step 550: Compact, video-first member layout */
+.conference-studio.member-conference {
+  max-width: 980px;
+  min-height: 0;
+  padding: clamp(12px, 2.5vw, 24px);
+  margin: 16px auto;
+}
+
+.member-conference .studio-heading {
+  margin-bottom: 16px;
+}
+
+.member-conference .studio-heading h1 {
+  font-size: clamp(22px, 2.5vw, 30px);
+}
+
+.member-conference .studio-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.member-conference .studio-main > * {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Video room first, conference listing underneath */
+.member-conference .studio-main > :nth-child(2) {
+  order: 1;
+}
+
+.member-conference .studio-main > :nth-child(1) {
+  order: 2;
+}
+
+.member-conference .studio-main > section {
+  padding: clamp(12px, 2vw, 20px);
+}
+
+.member-conference .studio-main ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.member-conference .studio-main li {
+  padding: 12px;
+  margin: 0;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #172334;
+}
+
+.member-conference .studio-main li strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.member-conference .studio-main li form {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.member-conference .studio-main li form label {
+  display: grid;
+  gap: 6px;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.member-conference .studio-main li form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #64748b;
+  border-radius: 7px;
+  background: #0f172a;
+  color: #f8fafc;
+  font: inherit;
+}
+
+.member-conference .studio-main li form input:focus {
+  outline: 3px solid rgba(217, 179, 106, .25);
+  border-color: #d9b36a;
+}
+
+@media (max-width: 600px) {
+  .conference-studio.member-conference {
+    width: calc(100% - 12px);
+    margin: 6px auto;
+    padding: 10px;
+    border-radius: 10px;
+  }
+
+  .member-conference .studio-heading {
+    margin-bottom: 12px;
+  }
+
+  .member-conference .studio-heading h1 {
+    font-size: 22px;
+  }
+
+  .member-conference .studio-main {
+    gap: 12px;
+  }
+
+  .member-conference .studio-main > section {
+    padding: 12px;
+  }
+
+  .member-conference .studio-main button {
+    min-height: 40px;
+    font-size: 13px;
+  }
+}
+
+/* Step 568: Member conference responsive video optimization */
+
+.member-conference .bcc-live-room {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.member-conference .bcc-live-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.member-conference .bcc-live-stage video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.member-conference .bcc-live-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.member-conference .bcc-live-toolbar button {
+  min-height: 44px;
+  flex: 1 1 120px;
+}
+
+@media (max-width: 600px) {
+  .conference-studio.member-conference {
+    width: calc(100% - 8px);
+    max-width: none;
+    margin: 4px auto;
+    padding: 8px;
+  }
+
+  .member-conference .studio-main {
+    gap: 10px;
+  }
+
+  .member-conference .studio-main > section {
+    padding: 8px;
+  }
+
+  .member-conference .bcc-live-stage > div {
+    padding: 6px;
+  }
+
+  .member-conference .bcc-live-toolbar {
+    padding: 8px;
+  }
+
+  .member-conference .bcc-live-toolbar button {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+  }
+}
+
+/* Step 574: Responsive member video stage */
+
+.member-conference .bcc-live-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.member-conference .bcc-live-stage > div {
+  min-width: 0;
+  width: 100%;
+}
+
+.member-conference .bcc-live-stage video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #080d15;
+}
+
+.member-conference .bcc-live-stage > div:last-child > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 10px;
+}
+
+.member-conference .bcc-live-stage > div:last-child video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .member-conference .bcc-live-stage {
+    gap: 8px;
+  }
+
+  .member-conference .bcc-live-stage > div {
+    padding: 6px;
+  }
+
+  .member-conference .bcc-live-stage > div:last-child > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

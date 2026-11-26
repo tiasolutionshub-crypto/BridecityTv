@@ -28,3 +28,17 @@
 **/.DS_Store
 **/.vscode/
 **/.idea/
+
+# Historical and sensitive development files
+/frontend/backups/
+**/*.bak
+**/*.backup
+!**/.env.example
+
+# Supplementary historical exclusions
+**/*.backup-*
+**/*.bak-*
+**/*.pre-*
+**/*.tv17x-backup
+/frontend/dist-*/
+/frontend/dist.*/

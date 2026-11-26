@@ -4,6 +4,8 @@ import {
 } from './register-user';
 
 import { emailDelivery } from './email-delivery';
+import { db } from './database';
+import { hashSessionToken } from './auth-security';
 
 export class VerificationEmailDeliveryError extends Error {
   constructor() {
@@ -25,6 +27,28 @@ export async function registerAndSendVerification(
       expiresAt: result.verificationExpiresAt
     });
   } catch {
+    try {
+      await db.query(
+        `UPDATE auth_tokens
+         SET used_at = NOW()
+         WHERE user_id = $1
+           AND token_hash = $2
+           AND purpose = 'verify_email'
+           AND used_at IS NULL`,
+        [
+          result.user.id,
+          hashSessionToken(result.verificationToken)
+        ]
+      );
+    } catch (cleanupError) {
+      console.error(
+        'Initial verification token cleanup failed',
+        cleanupError instanceof Error
+          ? cleanupError.name
+          : 'UnknownError'
+      );
+    }
+
     throw new VerificationEmailDeliveryError();
   }
 

@@ -1,4 +1,4 @@
-export const APP_BASE = import.meta.env.BASE_URL;
+export const APP_BASE = import.meta.env?.BASE_URL ?? '/';
 
 export const API_BASE = `${APP_BASE}api/v1/`;
 

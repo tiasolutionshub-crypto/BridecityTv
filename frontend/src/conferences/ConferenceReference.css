@@ -1,0 +1,305 @@
+
+/* Bride City Connect V2 — Reference Conference Theme */
+/* Frontend presentation only. No media or API changes. */
+
+.conference-studio {
+  --ref-shell: #1b222e;
+  --ref-panel: #242d3c;
+  --ref-surface: #2d384b;
+  --ref-line: #3b475b;
+  --ref-text: #f0f4fb;
+  --ref-muted: #a8b5c8;
+  --ref-blue: #4b8ff5;
+  --ref-red: #e34f62;
+
+  max-width: 1600px;
+  padding: clamp(12px, 2vw, 28px);
+  color: var(--ref-text);
+}
+
+.conference-studio .studio-heading {
+  background: #1b222e;
+  border: 1px solid #354156;
+  border-radius: 20px 20px 0 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 24px 28px;
+}
+
+.conference-studio .studio-heading h1 {
+  color: #ffffff;
+  font-size: clamp(23px, 2.5vw, 32px);
+}
+
+.conference-studio .studio-heading p {
+  color: var(--ref-muted);
+  font-size: 13px;
+}
+
+.conference-studio .studio-eyebrow {
+  color: #e4bd75;
+}
+
+.conference-studio .studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  align-items: start;
+  gap: 16px;
+  padding: 18px;
+  background: var(--ref-shell);
+  border: 1px solid #354156;
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+}
+
+.conference-studio .studio-main {
+  gap: 16px;
+}
+
+.conference-studio .bcc-live-room {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--ref-text);
+}
+
+.conference-studio .bcc-live-room h2 {
+  color: #ffffff;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.conference-studio .bcc-live-room [role="status"] {
+  color: var(--ref-muted);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.conference-studio .bcc-live-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.conference-studio .bcc-live-stage > div {
+  min-width: 0;
+  background: var(--ref-panel);
+  border: 1px solid var(--ref-line);
+  border-radius: 12px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.conference-studio .bcc-live-stage > div:first-child {
+  background: #111924;
+}
+
+.conference-studio .bcc-live-stage h3 {
+  color: #dce6f4;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 9px;
+}
+
+.conference-studio .bcc-live-stage video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #080d15;
+  border-radius: 8px;
+}
+
+.conference-studio .bcc-live-stage > div:last-child > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.conference-studio .bcc-remote-participant-tile {
+  border: 1px solid #435168;
+  border-radius: 9px;
+  background: #121b29;
+}
+
+.conference-studio .bcc-remote-participant-label {
+  background: #303d51;
+  color: #f0f4fb;
+  padding: 8px;
+  font-size: 11px;
+}
+
+.conference-studio .bcc-live-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 14px 0 0;
+  padding: 12px;
+  background: #252f40;
+  border: 1px solid #3b475b;
+  border-radius: 12px;
+}
+
+.conference-studio .bcc-live-toolbar button {
+  min-height: 42px;
+  padding: 10px 14px;
+  background: #354258;
+  color: #eef3fb;
+  border: 1px solid #46546b;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .2s ease;
+}
+
+.conference-studio .bcc-live-toolbar button:hover:not(:disabled) {
+  background: #486184;
+  color: white;
+}
+
+.conference-studio .bcc-live-toolbar button:disabled {
+  opacity: .48;
+}
+
+.conference-studio .bcc-live-toolbar button:first-child:not(:disabled) {
+  border-color: #4b8ff5;
+}
+
+.conference-studio .studio-sidebar {
+  position: sticky;
+  top: 12px;
+  min-height: 480px;
+  background: #242d3c;
+  border: 1px solid #3b475b;
+  border-radius: 12px;
+  box-shadow: none;
+  color: #edf2fa;
+}
+
+.conference-studio .studio-tabs {
+  background: #242d3c;
+  border-bottom: 1px solid #3b475b;
+  padding: 8px;
+}
+
+.conference-studio .studio-tabs button {
+  color: #a8b5c8;
+  background: transparent;
+  font-size: 12px;
+}
+
+.conference-studio .studio-tabs button:hover {
+  background: #354258;
+  color: white;
+}
+
+.conference-studio .studio-tabs button.selected {
+  background: #40516c;
+  color: #ffffff;
+}
+
+.conference-studio .studio-panel {
+  padding: 20px 16px;
+}
+
+.conference-studio .studio-panel h3,
+.conference-studio .studio-information h3 {
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.conference-studio .studio-panel p,
+.conference-studio .studio-information p {
+  color: #a8b5c8;
+  font-size: 13px;
+}
+
+.conference-studio .studio-empty {
+  background: #303c50;
+  border: 1px dashed #53617a;
+  color: #c5d0df;
+  padding: 18px 12px;
+}
+
+.conference-studio .studio-role-reference {
+  border-top: 1px solid #435168;
+}
+
+.conference-studio .studio-role-reference h4 {
+  color: #e8edf7;
+}
+
+.conference-studio .studio-role-reference li {
+  color: #e2eaf5;
+  background: #303c50;
+  border-color: #435168;
+}
+
+.conference-studio .studio-information {
+  margin: 0;
+  background: #252f40;
+  border: 1px solid #3b475b;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.conference-studio .studio-information button {
+  background: #4b8ff5;
+  border-color: #4b8ff5;
+  color: white;
+}
+
+.conference-studio .studio-information button:hover:not(:disabled) {
+  background: #3676d6;
+}
+
+.conference-studio button:focus-visible {
+  outline: 3px solid #e4bd75;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1050px) {
+  .conference-studio .studio-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conference-studio .studio-sidebar {
+    position: static;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .conference-studio .bcc-live-stage > div:last-child > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .conference-studio .studio-layout {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .conference-studio .studio-heading {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .conference-studio .bcc-live-stage > div:last-child > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conference-studio .bcc-live-toolbar button {
+    flex: 1 1 calc(50% - 9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conference-studio .bcc-live-toolbar button {
+    transition: none;
+  }
+}

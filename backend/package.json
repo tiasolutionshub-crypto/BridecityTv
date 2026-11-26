@@ -4,10 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts tests/*.test.cjs",
+    "test:auth": "node tests/auth-reg-37.cjs",
+    "retention-worker": "tsx src/retention-worker.ts",
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smtp-diagnostic": "tsx scripts/smtp-diagnostic.ts",
+    "activate-operational-role": "tsx scripts/activate-operational-role.ts"
   },
   "keywords": [],
   "author": "",
@@ -24,10 +28,12 @@
   "dependencies": {
     "@fastify/cookie": "^11.1.5",
     "@fastify/csrf-protection": "^8.0.2",
+    "@fastify/multipart": "^9.4.0",
     "@fastify/rate-limit": "^11.2.2",
     "argon2": "^0.45.2",
     "dotenv": "^18.0.9",
     "fastify": "^5.12.8",
+    "livekit-server-sdk": "^2.19.3",
     "nodemailer": "^10.3.1",
     "pg": "^8.23.1"
   }

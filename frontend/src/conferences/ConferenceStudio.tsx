@@ -1,17 +1,184 @@
-import { ProgrammeManagement } from './ProgrammeManagement';
+import WaitingParticipants from './WaitingParticipants'
+
+import LiveConferenceRoom from './LiveConferenceRoom'
+import ProgrammeDirectorWorkspace from './ProgrammeDirectorWorkspace'
+import type { ConferenceParticipant } from './ConferenceParticipant'
 import { useState } from 'react'
 import './ConferenceStudio.css'
+import './ConferenceProfessional.css'
+import './ConferenceReference.css'
+import './ConferenceLandscape.css'
 import ModeratorControls from './ModeratorControls'
 import ConferencePermissionStatus from './ConferencePermissionStatus'
-import ProgrammeBrowser from './ProgrammeBrowser'
-
-type Panel = 'participants' | 'chat' | 'programme'
+import MediaLibraryWorkspace from './MediaLibraryWorkspace'
+import { apiPath } from '../app-paths'
+import ProgrammeBrowser, {
+  type Conference,
+} from './ProgrammeBrowser'
 
 export default function ConferenceStudio() {
-  const [panel, setPanel] = useState<Panel>('participants')
+  const [preparedTvSessionId, setPreparedTvSessionId] =
+    useState<string | null>(null)
+
+  const [liveParticipants, setLiveParticipants] =
+    useState<ConferenceParticipant[]>([])
+
+  const [opening, setOpening] = useState(false)
+  const [openMessage, setOpenMessage] = useState('')
+
+  async function openSelectedConference() {
+    if (!selectedConference || opening) return
+
+    setOpening(true)
+    setOpenMessage('Opening conference...')
+
+    try {
+      const csrfResponse = await fetch(apiPath('auth/csrf-token'), {
+        credentials: 'same-origin',
+        cache: 'no-store'
+      })
+
+      if (!csrfResponse.ok) {
+        throw new Error('Unable to obtain security token.')
+      }
+
+      const csrf = await csrfResponse.json() as {
+        csrfToken?: string
+      }
+
+      if (!csrf.csrfToken) {
+        throw new Error('Security token missing.')
+      }
+
+      const response = await fetch(
+        apiPath(
+          `conferences/${encodeURIComponent(selectedConference.id)}/open`
+        ),
+        {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'csrf-token': csrf.csrfToken
+          },
+          body: JSON.stringify({})
+        }
+      )
+
+      const body = await response.json() as {
+        message?: string
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          body.message ?? `Conference opening failed: HTTP ${response.status}`
+        )
+      }
+
+      setSelectedConference(previous =>
+        previous ? { ...previous, status: 'open' } : previous
+      )
+
+      setOpenMessage('Conference opened successfully.')
+    } catch (cause) {
+      setOpenMessage(
+        cause instanceof Error ? cause.message : 'Unable to open conference.'
+      )
+    } finally {
+      setOpening(false)
+    }
+  }
+  const [selectedConference, setSelectedConference] =
+    useState<Conference | null>(null)
 
   return (
-    <section className="conference-studio">
+    <section className="conference-studio conference-landscape">
+      <nav className="conference-navigation-rail"
+           aria-label="Conference workspace navigation">
+        <div className="conference-rail-brand" title="Bride City Connect">
+          BC
+        </div>
+
+        <button
+          type="button"
+          title="Conference home"
+          aria-label="Conference home"
+          onClick={() => {
+            const details = document.getElementById(
+              'conference-programme-details'
+            ) as HTMLDetailsElement | null
+
+            if (details) {
+              details.open = true
+              details.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+              })
+            }
+          }}
+        >
+          <span aria-hidden="true">⌂</span>
+        </button>
+
+        <button
+          type="button"
+          title="Video conference"
+          aria-label="Video conference"
+          onClick={() =>
+            document.querySelector('.bcc-live-room')
+              ?.scrollIntoView({ behavior: 'smooth' })
+          }
+        >
+          <span aria-hidden="true">▣</span>
+        </button>
+
+        <button
+          type="button"
+          title="Discussion"
+          aria-label="Discussion"
+          onClick={() =>
+            document.getElementById('conference-discussion')
+              ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+          }
+        >
+          <span aria-hidden="true">☏</span>
+        </button>
+
+        <button
+          type="button"
+          title="Participants"
+          aria-label="Participants"
+          onClick={() =>
+            document.getElementById('conference-participants')
+              ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+          }
+        >
+          <span aria-hidden="true">♙</span>
+        </button>
+
+        <button
+          type="button"
+          title="Programme details"
+          aria-label="Programme details"
+          onClick={() => {
+            const details = document.getElementById(
+              'conference-programme-details'
+            ) as HTMLDetailsElement | null
+
+            if (details) {
+              details.open = true
+              details.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+              })
+            }
+          }}
+        >
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </nav>
+
+      <div className="conference-landscape-workspace">
       <div className="studio-heading">
         <div>
           <span className="studio-eyebrow">
@@ -30,124 +197,174 @@ export default function ConferenceStudio() {
 
       <div className="studio-layout">
         <div className="studio-main">
-          <div className="studio-stage">
-            <div className="stage-content">
-              <div className="stage-symbol">BC</div>
-              <h2>Welcome to Bride City Connect</h2>
-              <p>
-                The conference video stage will appear here
-                when a session is connected.
-              </p>
-            </div>
-            <span className="stage-label">
-              Conference stage · 16:9
-            </span>
-          </div>
+          <ProgrammeDirectorWorkspace
+            key={`director-${selectedConference?.id ?? 'no-conference'}`}
+            roomId={selectedConference?.id ?? ''}
+            onSessionPrepared={setPreparedTvSessionId}
+          />
+          <MediaLibraryWorkspace />
 
-          <div className="studio-toolbar"
-               aria-label="Conference controls">
-            <button disabled title="Requires LiveKit integration">
-              Microphone
-            </button>
-            <button disabled title="Requires LiveKit integration">
-              Camera
-            </button>
-            <button disabled title="Requires LiveKit integration">
-              Share Screen
-            </button>
-            <button disabled title="Requires conference session">
-              Raise Hand
-            </button>
-            <button disabled title="Requires conference session">
-              Leave
-            </button>
-          </div>
+          {/* LiveKit owns the active conference stage and media controls. */}
+          <LiveConferenceRoom
+              key={`live-${selectedConference?.id ?? 'no-conference'}`}
+              roomId={selectedConference?.id ?? ''}
+            onParticipantsChange={setLiveParticipants}
+            broadcastSessionId={preparedTvSessionId}
+            enableBroadcastPreparation
+            />
 
           <div className="studio-moderator-preview">
             <ConferencePermissionStatus />
-            <ModeratorControls />
+            <ModeratorControls
+              roomId={selectedConference?.id ?? ''}
+              participants={liveParticipants}
+            />
+            <WaitingParticipants
+              key={selectedConference?.id ?? 'no-conference'}
+              roomId={selectedConference?.id ?? ''}
+            />
           </div>
 
-          <ProgrammeBrowser />
-      <ProgrammeManagement />
+          <ProgrammeBrowser
+            selectedRoomId={selectedConference?.id ?? ''}
+            onConferenceStatusUpdate={conference => {
+              setSelectedConference(previous =>
+                previous?.id === conference.id &&
+                (previous.status !== conference.status ||
+                 previous.sessionStatus !== conference.sessionStatus)
+                  ? conference
+                  : previous
+              )
+            }}
+            onSelectConference={conference => {
+              if (selectedConference?.id !== conference.id) {
+                setPreparedTvSessionId(null)
+              }
+              setSelectedConference(conference)
+              setOpenMessage('')
+            }}
+          />
+
+          <section className="studio-information">
+            <h3>Conference Session Control</h3>
+            <p>
+              {selectedConference
+                ? `Selected programme: ${selectedConference.title}`
+                : 'Select a programme to manage its conference session.'}
+            </p>
+            <p>
+              Status: {selectedConference?.status ?? 'No conference selected'}
+            </p>
+            <button
+              type="button"
+              disabled={
+                !selectedConference ||
+                opening ||
+                selectedConference.status === 'open' ||
+                selectedConference.status === 'ended'
+              }
+              onClick={() => void openSelectedConference()}
+            >
+              {opening ? 'Opening Conference...' : 'Open Conference'}
+            </button>
+            {openMessage && <p role="status">{openMessage}</p>}
+            <p>
+              Only the authorized moderator may open a conference
+              during its scheduled session.
+            </p>
+          </section>
+
 
           <div className="studio-information">
             <h3>Conference Information</h3>
             <p>
-              No conference is connected. Programme scheduling,
-              invitation access and live media will be integrated
-              with the existing V2 backend.
+              {selectedConference
+                ? `Selected: ${selectedConference.title}. Room status: ${selectedConference.status}.`
+                : 'Select a conference from Available Conferences to prepare for joining.'}
             </p>
           </div>
         </div>
 
-        <aside className="studio-sidebar">
-          <div className="studio-tabs"
-               aria-label="Conference information panels">
-            <button
-              className={panel === 'participants' ? 'selected' : ''}
-              onClick={() => setPanel('participants')}>
-              People
-            </button>
-            <button
-              className={panel === 'chat' ? 'selected' : ''}
-              onClick={() => setPanel('chat')}>
-              Chat
-            </button>
-            <button
-              className={panel === 'programme' ? 'selected' : ''}
-              onClick={() => setPanel('programme')}>
-              Details
-            </button>
-          </div>
-
-          <div className="studio-panel">
-            {panel === 'participants' && (
-              <>
-                <h3>Participants</h3>
-                <p>No participants connected.</p>
+        <aside className="studio-sidebar studio-split-sidebar">
+          <section className="studio-participants-panel"
+                   id="conference-participants"
+                   aria-label="Conference participants">
+            <div className="studio-split-heading">
+              <h3>Participants</h3>
+              <span aria-live="polite">
+                {liveParticipants.length} connected
+              </span>
+            </div>
+            <div className="studio-split-body">
+              {liveParticipants.length === 0 ? (
                 <div className="studio-empty">
-                  Participants and their authorized roles
-                  will appear when a conference starts.
+                  No participants connected.
                 </div>
-                <div className="studio-role-reference">
-                  <h4>Conference Participation Roles</h4>
-                  <ul>
-                    <li>Invisible Observer</li>
-                    <li>Visible Observer</li>
-                    <li>Participator</li>
-                    <li>Voter</li>
-                    <li>Judge</li>
-                    <li>Visitor</li>
-                  </ul>
-                  <p>Role assignment will become available when conference access controls are connected.</p>
-                </div>
-              </>
-            )}
+              ) : (
+                <ul className="studio-live-participants">
+                  {liveParticipants.map(person => (
+                    <li key={person.identity}>
+                      <span className="studio-participant-avatar">
+                        {person.name.charAt(0).toUpperCase()}
+                      </span>
+                      <span className="studio-participant-name">
+                        {person.name}
+                        {person.isLocal ? ' (You)' : ''}
+                      </span>
+                      <span title={person.microphoneEnabled
+                        ? 'Microphone on' : 'Microphone muted'}>
+                        {person.microphoneEnabled ? '🎤' : '🔇'}
+                      </span>
+                      <span title={person.cameraEnabled
+                        ? 'Camera on' : 'Camera off'}>
+                        {person.cameraEnabled ? '📹' : '🚫'}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
 
-            {panel === 'chat' && (
-              <>
-                <h3>Conference Chat</h3>
-                <p>Messaging is not connected yet.</p>
-                <div className="studio-empty">
-                  Live conference messaging will be
-                  enabled after backend integration.
-                </div>
-              </>
-            )}
+          <section className="studio-discussion-panel"
+                   id="conference-discussion"
+                   aria-label="Conference discussion">
+            <div className="studio-split-heading">
+              <h3>Discussion</h3>
+              <span>Chat</span>
+            </div>
+            <div className="studio-split-body">
+              <div className="studio-empty">
+                Live conference messaging is not connected yet.
+              </div>
+            </div>
+            <div className="studio-chat-composer">
+              <input
+                type="text"
+                placeholder="Messaging unavailable"
+                aria-label="Conference message"
+                disabled
+              />
+              <button type="button" disabled>
+                Send
+              </button>
+            </div>
+          </section>
 
-            {panel === 'programme' && (
-              <>
-                <h3>Programme Details</h3>
-                <p>No programme selected.</p>
-                <div className="studio-empty">
-                  Programme title, schedule, access policy
-                  and moderator details will appear here.
-                </div>
-              </>
-            )}
-          </div>
+          <details className="studio-details-drawer"
+                   id="conference-programme-details">
+            <summary>Programme details</summary>
+            <p>
+              {selectedConference
+                ? `Programme: ${selectedConference.title}`
+                : 'No programme selected.'}
+            </p>
+            <p>
+              Status: {selectedConference?.status ?? 'Not selected'}
+            </p>
+          </details>
         </aside>
+      </div>
       </div>
     </section>
   )
