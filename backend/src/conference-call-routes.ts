@@ -1,5 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { randomUUID } from 'node:crypto';
+import type { PoolClient } from 'pg';
 
 import { db } from './database';
 import { SESSION_COOKIE_NAME } from './session-cookie';
@@ -15,7 +16,8 @@ const UUID_PATTERN =
 
 type CallParams = { roomId: string; callId?: string };
 type InitiateBody = { calleeAdmissionId?: string; mediaMode?: 'audio' | 'video' };
-type ActionBody = { action?: 'accept' | 'reject' | 'cancel' | 'end' };
+type CallAction = 'accept' | 'reject' | 'cancel' | 'end';
+type ActionBody = { action?: CallAction };
 type CallStatus = 'ringing' | 'accepted' | 'rejected' | 'ended' | 'expired' | 'cancelled';
 
 async function schemaReady(): Promise<boolean> {
@@ -26,7 +28,7 @@ async function schemaReady(): Promise<boolean> {
 }
 
 async function setIdentity(
-  client: Awaited<ReturnType<typeof db.connect>>,
+  client: PoolClient,
   identity: ConferenceDatabaseIdentity
 ): Promise<void> {
   await client.query(
@@ -34,6 +36,13 @@ async function setIdentity(
             set_config('bcc.conference_user_id', $2, true)`,
     [identity.admissionId ?? '', identity.userId ?? '']
   );
+}
+
+function isCallAction(action: string): action is CallAction {
+  return action === 'accept' ||
+    action === 'reject' ||
+    action === 'cancel' ||
+    action === 'end';
 }
 
 function isHttpError(error: unknown): error is Error & { statusCode: number } {
@@ -145,7 +154,7 @@ export function registerConferenceCallRoutes(app: FastifyInstance): void {
     }
   );
 
-  app.post<{ Params: { roomId: string; callId: string }; Body: ActionBody }>(
+  app.post<{ Params: { roomId: string; callId: string; action: string }; Body: ActionBody }>(
     '/api/v1/conferences/:roomId/calls/:callId/:action',
     {
       onRequest: app.csrfProtection,
@@ -161,11 +170,11 @@ export function registerConferenceCallRoutes(app: FastifyInstance): void {
         if (!(await schemaReady())) {
           return reply.code(503).send({ status: 'error', message: 'Call sessions require database activation' });
         }
-        const action = (request.params as { action: string }).action;
+        const action = request.params.action;
         if (
           !UUID_PATTERN.test(request.params.roomId) ||
           !UUID_PATTERN.test(request.params.callId) ||
-          !['accept', 'reject', 'cancel', 'end'].includes(action)
+          !isCallAction(action)
         ) {
           return reply.code(400).send({ status: 'error', message: 'Invalid call action' });
         }
@@ -230,7 +239,7 @@ export function registerConferenceCallRoutes(app: FastifyInstance): void {
               status: call.status,
               expiresAt: call.expires_at.getTime()
             },
-            action as 'accept' | 'reject' | 'cancel' | 'end',
+            action,
             actorId
           );
           const updated = await client.query<{ status: CallStatus }>(

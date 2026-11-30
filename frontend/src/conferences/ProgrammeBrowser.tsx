@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { apiPath } from '../app-paths'
+import './ProgrammeBrowser.css'
 
 export type Conference = {
   id: string
@@ -286,7 +287,7 @@ export default function ProgrammeBrowser({
   }
 
   return (
-    <section aria-label="Available conferences">
+    <section className="programme-browser" aria-label="Available conferences">
       <h3>Available Conferences</h3>
 
       {loading && <p>Loading conferences...</p>}

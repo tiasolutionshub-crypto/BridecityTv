@@ -31,14 +31,63 @@ type BroadcastSceneLayout =
   | 'speaker'
   | 'picture-in-picture'
 
+type StudioIconName =
+  | 'join'
+  | 'microphone'
+  | 'microphone-muted'
+  | 'camera'
+  | 'camera-muted'
+  | 'participants'
+  | 'chat'
+  | 'share'
+  | 'view'
+  | 'more'
+  | 'leave'
+
+function StudioIcon({ name }: { name: StudioIconName }) {
+  const paths: Record<StudioIconName, string> = {
+    join: 'M10 17l5-5-5-5M15 12H3m9-7h7a2 2 0 012 2v10a2 2 0 01-2 2h-7',
+    microphone: 'M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3zm7 9a7 7 0 01-14 0m7 7v4m-4 0h8',
+    'microphone-muted': 'M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3zm7 9a7 7 0 01-14 0m7 7v4m-4 0h8M3 3l18 18',
+    camera: 'M15 10l5-3v10l-5-3M3 6h12v12H3z',
+    'camera-muted': 'M15 10l5-3v10l-5-3M3 6h12v12H3zM3 3l18 18',
+    participants: 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m7-10a4 4 0 100-8 4 4 0 000 8zm7-7a4 4 0 010 8m6 9v-2a4 4 0 00-3-3.87',
+    chat: 'M21 11.5a8.5 8.5 0 01-8.5 8.5 8.5 8.5 0 01-4-.99L3 21l1.99-5.5a8.5 8.5 0 1116.01-4z',
+    share: 'M12 16V3m-5 5l5-5 5 5M5 13v7h14v-7',
+    view: 'M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z',
+    more: 'M5 12h.01M12 12h.01M19 12h.01',
+    leave: 'M10 17l5-5-5-5m5 5H3m9-7h7a2 2 0 012 2v10a2 2 0 01-2 2h-7',
+  }
+
+  return (
+    <svg
+      className="bcc-toolbar-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={paths[name]} />
+    </svg>
+  )
+}
+
 export default function LiveConferenceRoom({
   roomId,
   onParticipantsChange,
+  onConnectionStatusChange,
+  detailsPanelOpen = false,
   broadcastSessionId,
   enableBroadcastPreparation = false,
 }: {
   roomId: string
   onParticipantsChange?: (participants: ConferenceParticipant[]) => void
+  onConnectionStatusChange?: (status: string) => void
+  detailsPanelOpen?: boolean
   broadcastSessionId?: string | null
   enableBroadcastPreparation?: boolean
 }) {
@@ -123,6 +172,7 @@ export default function LiveConferenceRoom({
     useState('')
 
   const localVideoRef = useRef<HTMLVideoElement>(null)
+  const localScreenShareRef = useRef<HTMLVideoElement>(null)
   const broadcastPreviewRef = useRef<HTMLVideoElement>(null)
   const remoteContainerRef = useRef<HTMLDivElement>(null)
 
@@ -145,6 +195,27 @@ export default function LiveConferenceRoom({
   const [tvTileRevision, setTvTileRevision] = useState(0)
   const [message, setMessage] =
     useState('Ready to connect')
+  const [viewMode, setViewMode] =
+    useState<'speaker' | 'gallery' | 'presentation'>('speaker')
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false)
+
+  const hasPresentationTrack =
+    screenShareEnabled ||
+    participants.some(participant =>
+      Array.from(participant.participant.trackPublications.values()).some(
+        publication => publication.source === Track.Source.ScreenShare
+      )
+    )
+
+  useEffect(() => {
+    onConnectionStatusChange?.(
+      connecting ? 'Connecting' : connected ? 'Connected' : 'Not connected'
+    )
+  }, [connected, connecting, onConnectionStatusChange])
+
+  useEffect(() => {
+    if (!connected) setMoreMenuOpen(false)
+  }, [connected])
 
   function refreshParticipants(room: Room) {
     const remote = Array.from(room.remoteParticipants.values())
@@ -156,6 +227,13 @@ export default function LiveConferenceRoom({
         participant: p,
       }))
     )
+    remoteContainerRef.current
+      ?.querySelectorAll<HTMLElement>('.bcc-remote-participant-tile')
+      .forEach(tile => {
+        const identity = tile.getAttribute('data-participant')
+        const participant = remote.find(item => item.identity === identity)
+        tile.dataset.isSpeaking = String(participant?.isSpeaking ?? false)
+      })
 
     const snapshot: ConferenceParticipant[] = [
       {
@@ -266,23 +344,25 @@ export default function LiveConferenceRoom({
     element.setAttribute('data-participant', participant.identity)
 
     if (track.kind === Track.Kind.Video) {
-      element.setAttribute('playsinline', 'true')
-      element.setAttribute('autoplay', 'true')
-      ;(element as HTMLVideoElement).style.width = '100%'
-      ;(element as HTMLVideoElement).style.height = '100%'
-      ;(element as HTMLVideoElement).style.aspectRatio = '16 / 9'
-      ;(element as HTMLVideoElement).style.objectFit = 'cover'
-      ;(element as HTMLVideoElement).style.objectPosition = 'center'
+      const video = element as HTMLVideoElement
+      video.setAttribute('playsinline', 'true')
+      video.setAttribute('autoplay', 'true')
     }
 
     if (track.kind === Track.Kind.Video) {
       const tile = document.createElement('div')
       tile.className = 'bcc-remote-participant-tile'
       tile.setAttribute('data-participant', participant.identity)
+      if (publication.source === Track.Source.ScreenShare) {
+        tile.classList.add('is-screen-share')
+      }
 
       const label = document.createElement('div')
       label.className = 'bcc-remote-participant-label'
-      label.textContent = participant.name || participant.identity
+      label.textContent =
+        publication.source === Track.Source.ScreenShare
+          ? `${participant.name || participant.identity} · Screen sharing`
+          : participant.name || participant.identity
 
       tile.appendChild(element)
       tile.appendChild(label)
@@ -424,11 +504,13 @@ export default function LiveConferenceRoom({
         RoomEvent.TrackSubscribed,
         (track, publication, participant) => {
           attachRemoteTrack(track, publication, participant)
+          refreshParticipants(room)
         }
       )
 
       room.on(RoomEvent.TrackUnsubscribed, track => {
         detachRemoteTrack(track)
+        refreshParticipants(room)
       })
 
       room.on(RoomEvent.ActiveSpeakersChanged, () => {
@@ -440,12 +522,14 @@ export default function LiveConferenceRoom({
       })
 
       room.on(RoomEvent.Reconnecting, () => {
+        onConnectionStatusChange?.('Reconnecting')
         setMessage('Connection interrupted; reconnecting...')
       })
 
       room.on(RoomEvent.Reconnected, () => {
         refreshParticipants(room)
         setConnected(true)
+        onConnectionStatusChange?.('Connected')
         setMessage('Reconnected to live conference')
       })
 
@@ -534,12 +618,15 @@ export default function LiveConferenceRoom({
       room.on(RoomEvent.LocalTrackPublished, publication => {
         if (publication.source === Track.Source.ScreenShare) {
           setScreenShareEnabled(true)
+          const screenVideo = localScreenShareRef.current
+          if (screenVideo) publication.videoTrack?.attach(screenVideo)
         }
         refreshParticipants(room)
       })
 
       room.on(RoomEvent.LocalTrackUnpublished, publication => {
         if (publication.source === Track.Source.ScreenShare) {
+          publication.videoTrack?.detach()
           setScreenShareEnabled(false)
         }
         refreshParticipants(room)
@@ -2259,24 +2346,65 @@ export default function LiveConferenceRoom({
   }, [])
 
   return (
-    <section className="bcc-live-room">
-      <h2>Live Conference Room</h2>
-      <p role="status">{message}</p>
+    <section
+      className="bcc-live-room"
+      data-view-mode={viewMode}
+      aria-label="Live conference room"
+    >
+      <div className="bcc-live-room-heading">
+        <div>
+          <h2>Live Conference Room</h2>
+          <p role="status">{message}</p>
+        </div>
+        <div
+          className="bcc-view-controls"
+          id="bcc-view-controls"
+          role="group"
+          aria-label="Video view"
+          tabIndex={-1}
+        >
+          {(['speaker', 'gallery', 'presentation'] as const).map(mode => (
+            <button
+              type="button"
+              key={mode}
+              className={viewMode === mode ? 'is-active' : ''}
+              aria-pressed={
+                mode === 'presentation'
+                  ? hasPresentationTrack && viewMode === mode
+                  : viewMode === mode
+              }
+              onClick={() => setViewMode(mode)}
+              disabled={mode === 'presentation' && !hasPresentationTrack}
+              title={
+                mode === 'presentation'
+                  ? 'Presentation view; available when a screen is shared'
+                  : `${mode[0].toUpperCase()}${mode.slice(1)} view`
+              }
+            >
+              {mode === 'speaker' ? 'Speaker' : mode === 'gallery' ? 'Gallery' : 'Presentation'}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="bcc-live-stage">
-        <div>
-          <h3>Your Camera</h3>
+        <div className={screenShareEnabled ? 'has-local-screen-share' : ''}>
+          <h3>{screenShareEnabled ? 'Your Shared Screen' : 'Your Camera'}</h3>
           <video
             ref={localVideoRef}
+            className="bcc-local-camera"
             autoPlay
             muted
             playsInline
-            style={{
-              width: '100%',
-              aspectRatio: '16 / 9',
-              objectFit: 'contain',
-              background: '#111',
-            }}
+            hidden={screenShareEnabled}
+          />
+          <video
+            ref={localScreenShareRef}
+            className="bcc-local-screen-share"
+            autoPlay
+            muted
+            playsInline
+            hidden={!screenShareEnabled}
           />
         </div>
 
@@ -2367,55 +2495,174 @@ export default function LiveConferenceRoom({
         </section>
       )}
 
-      <div className="bcc-live-toolbar">
-        <button
-          type="button"
-          aria-pressed={audioOnly}
-          disabled={connecting}
-          onClick={() => void toggleAudioOnly()}
-        >
-          Audio-only mode: {audioOnly ? 'On' : 'Off'}
-        </button>
-
-        {connected && audioPlaybackBlocked && (
+      <div className="bcc-control-dock">
+        <div className="bcc-live-toolbar" role="group" aria-label="Conference controls">
+          {!connected && (
+            <button
+              className="bcc-toolbar-action bcc-toolbar-primary"
+              type="button"
+              onClick={() => void connect()}
+              disabled={connecting || !roomId}
+              title={connecting ? 'Connecting to conference' : 'Join conference'}
+            >
+              <StudioIcon name="join" />
+              <span>{connecting ? 'Joining' : 'Join'}</span>
+            </button>
+          )}
           <button
+            className="bcc-toolbar-action"
             type="button"
-            onClick={() => void enableAudioPlayback()}
+            onClick={() => void toggleMic()}
+            disabled={!connected || !microphoneAllowed}
+            aria-pressed={micEnabled}
+            title={micEnabled ? 'Mute microphone' : 'Unmute microphone'}
           >
-            Enable Conference Audio
+            <StudioIcon name={micEnabled ? 'microphone' : 'microphone-muted'} />
+            <span>Audio</span>
+            <span className="bcc-toolbar-state">{micEnabled ? 'On' : 'Off'}</span>
           </button>
-        )}
-
-        {!connected && (
           <button
-            onClick={() => void connect()}
-            disabled={connecting || !roomId}
+            className="bcc-toolbar-action"
+            type="button"
+            onClick={() => void toggleCamera()}
+            disabled={!connected || !cameraAllowed || audioOnly}
+            aria-pressed={cameraEnabled}
+            title={
+              audioOnly
+                ? 'Turn off audio-only mode to enable video'
+                : cameraEnabled
+                  ? 'Turn camera off'
+                  : 'Turn camera on'
+            }
           >
-            {connecting ? 'Connecting...' : 'Join Live Conference'}
+            <StudioIcon name={cameraEnabled ? 'camera' : 'camera-muted'} />
+            <span>Video</span>
+            <span className="bcc-toolbar-state">{cameraEnabled ? 'On' : 'Off'}</span>
           </button>
-        )}
+          <button
+            className="bcc-toolbar-action"
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(
+                new CustomEvent('bcc-toggle-panel', { detail: 'participants' })
+              )
+            }
+            aria-label="Open or close participants panel"
+            title="Participants"
+          >
+            <StudioIcon name="participants" />
+            <span>Participants</span>
+          </button>
+          <button
+            className="bcc-toolbar-action"
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(
+                new CustomEvent('bcc-toggle-panel', { detail: 'chat' })
+              )
+            }
+            aria-label="Open or close discussion panel"
+            title="Chat"
+          >
+            <StudioIcon name="chat" />
+            <span>Chat</span>
+          </button>
+          {screenShareAllowed && (
+            <button
+              className="bcc-toolbar-action"
+              type="button"
+              onClick={() => void toggleScreenShare()}
+              disabled={!connected}
+              aria-pressed={screenShareEnabled}
+              title={screenShareEnabled ? 'Stop sharing your screen' : 'Share your screen'}
+            >
+              <StudioIcon name="share" />
+              <span>Share</span>
+            </button>
+          )}
+          <button
+            className="bcc-toolbar-action"
+            type="button"
+            onClick={() => {
+              const controls = document.getElementById('bcc-view-controls')
+              controls?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+              controls?.querySelector<HTMLButtonElement>('.is-active')?.focus()
+            }}
+            title="Go to speaker, gallery and presentation view controls"
+          >
+            <StudioIcon name="view" />
+            <span>View</span>
+          </button>
+          <button
+            className="bcc-toolbar-action"
+            type="button"
+            onClick={() => {
+              if (!connected) {
+                window.dispatchEvent(
+                  new CustomEvent('bcc-toggle-panel', { detail: 'details' })
+                )
+              } else {
+                setMoreMenuOpen(previous => !previous)
+              }
+            }}
+            aria-expanded={connected ? moreMenuOpen : detailsPanelOpen}
+            aria-controls={
+              connected ? 'bcc-toolbar-more' : 'conference-programme-details'
+            }
+            title="More conference options"
+          >
+            <StudioIcon name="more" />
+            <span>More</span>
+          </button>
+          <button
+            className="bcc-toolbar-action bcc-toolbar-danger"
+            type="button"
+            onClick={() => void leave()}
+            disabled={!connected}
+            title="Leave conference"
+          >
+            <StudioIcon name="leave" />
+            <span>End / Leave</span>
+          </button>
+        </div>
 
         {connected && (
           <>
-            <button
-              onClick={() => void toggleMic()}
-              disabled={!microphoneAllowed}
-            >
-              {micEnabled ? 'Mute Microphone' : 'Unmute Microphone'}
-            </button>
-            <button
-              onClick={() => void toggleCamera()}
-              disabled={!cameraAllowed || audioOnly}
-            >
-              {cameraEnabled ? 'Turn Camera Off' : 'Turn Camera On'}
-            </button>
-            {screenShareAllowed && (
-              <button onClick={() => void toggleScreenShare()}>
-                {screenShareEnabled
-                  ? 'Stop Screen Sharing'
-                  : 'Share Screen'}
-              </button>
-            )}
+            {moreMenuOpen && (
+              <div className="bcc-toolbar-more" id="bcc-toolbar-more">
+              <div className="bcc-toolbar-more-actions">
+                <button
+                  className="bcc-toolbar-action"
+                  type="button"
+                  aria-pressed={audioOnly}
+                  disabled={connecting}
+                  onClick={() => void toggleAudioOnly()}
+                  title="Use audio without sending camera video"
+                >
+                  <span aria-hidden="true">◉</span>
+                  <span>Audio-only: {audioOnly ? 'On' : 'Off'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMoreMenuOpen(false)
+                    window.dispatchEvent(
+                      new CustomEvent('bcc-toggle-panel', { detail: 'details' })
+                    )
+                  }}
+                >
+                  Programme details
+                </button>
+                {audioPlaybackBlocked && (
+                  <button
+                    className="bcc-toolbar-action"
+                    type="button"
+                    onClick={() => void enableAudioPlayback()}
+                  >
+                    <span aria-hidden="true">◉</span>
+                    <span>Enable Audio</span>
+                  </button>
+                )}
             {enableBroadcastPreparation && (
               <button
                 type="button"
@@ -2428,14 +2675,9 @@ export default function LiveConferenceRoom({
               </button>
             )}
                 <div
+              className="bcc-tv-consent-panel"
                   role="region"
                   aria-label="My Television Participation Consent"
-                  style={{
-                    width: '100%',
-                    padding: '12px',
-                    border: '1px solid #64748b',
-                    borderRadius: '8px'
-                  }}
                 >
                   <strong>MY TELEVISION PARTICIPATION CONSENT</strong>
                   <p>
@@ -2487,24 +2729,11 @@ export default function LiveConferenceRoom({
                   className="bcc-tv-reporter-station"
                   role="region"
                   aria-label="Field Reporter Station"
-                  style={{
-                    width: '100%',
-                    padding: '16px',
-                    border: '1px solid #475569',
-                    borderRadius: '10px',
-                    background: '#111827',
-                    color: '#f8fafc',
-                  }}
                 >
                   <div
+                    className="bcc-tv-selection-panel"
                     role="region"
                     aria-label="Television Participant Selection"
-                    style={{
-                      padding: '12px',
-                      border: '1px solid #64748b',
-                      borderRadius: '8px',
-                      marginBottom: '12px'
-                    }}
                   >
                     <h4>SELECT PARTICIPANT FOR TELEVISION</h4>
                     <div
@@ -2992,9 +3221,9 @@ export default function LiveConferenceRoom({
                 </button>
               </>
             )}
-            <button onClick={() => void leave()}>
-              Leave Conference
-            </button>
+                </div>
+              </div>
+            )}
           </>
         )}
       </div>

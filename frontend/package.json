@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "npm run check:auth && tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview",
-    "check:auth": "python3 check-auth-regression.py"
+    "preview": "vite  preview",
+    "check:auth": "python3 check-auth-regression.py",
+    "test:timezone": "node --experimental-strip-types --test tests/timezone.test.ts"
   },
   "dependencies": {
     "livekit-client": "^2.23.0",

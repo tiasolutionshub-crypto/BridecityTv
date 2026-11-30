@@ -3,11 +3,12 @@ import WaitingParticipants from './WaitingParticipants'
 import LiveConferenceRoom from './LiveConferenceRoom'
 import ProgrammeDirectorWorkspace from './ProgrammeDirectorWorkspace'
 import type { ConferenceParticipant } from './ConferenceParticipant'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './ConferenceStudio.css'
 import './ConferenceProfessional.css'
 import './ConferenceReference.css'
 import './ConferenceLandscape.css'
+import './ConferenceWorkspace.css'
 import ModeratorControls from './ModeratorControls'
 import ConferencePermissionStatus from './ConferencePermissionStatus'
 import MediaLibraryWorkspace from './MediaLibraryWorkspace'
@@ -19,12 +20,41 @@ import ProgrammeBrowser, {
 export default function ConferenceStudio() {
   const [preparedTvSessionId, setPreparedTvSessionId] =
     useState<string | null>(null)
+  const [participantPanelOpen, setParticipantPanelOpen] = useState(false)
+  const [chatPanelOpen, setChatPanelOpen] = useState(false)
+  const [detailsPanelOpen, setDetailsPanelOpen] = useState(false)
+  const [mediaConnectionStatus, setMediaConnectionStatus] =
+    useState('Not connected')
 
   const [liveParticipants, setLiveParticipants] =
     useState<ConferenceParticipant[]>([])
 
   const [opening, setOpening] = useState(false)
   const [openMessage, setOpenMessage] = useState('')
+
+  useEffect(() => {
+    function togglePanel(event: Event) {
+      const panel = (
+        event as CustomEvent<'participants' | 'chat' | 'details'>
+      ).detail
+      if (panel === 'participants') {
+        setParticipantPanelOpen(previous => !previous)
+        setChatPanelOpen(false)
+        setDetailsPanelOpen(false)
+      } else if (panel === 'details') {
+        setDetailsPanelOpen(previous => !previous)
+        setParticipantPanelOpen(false)
+        setChatPanelOpen(false)
+      } else {
+        setChatPanelOpen(previous => !previous)
+        setParticipantPanelOpen(false)
+        setDetailsPanelOpen(false)
+      }
+    }
+
+    window.addEventListener('bcc-toggle-panel', togglePanel)
+    return () => window.removeEventListener('bcc-toggle-panel', togglePanel)
+  }, [])
 
   async function openSelectedConference() {
     if (!selectedConference || opening) return
@@ -179,21 +209,26 @@ export default function ConferenceStudio() {
       </nav>
 
       <div className="conference-landscape-workspace">
-      <div className="studio-heading">
-        <div>
-          <span className="studio-eyebrow">
-            BRIDE CITY CONNECT V2
-          </span>
-          <h1>Conference Studio</h1>
-          <p>
-            Interactive conferencing, programme participation
-            and collaborative communication.
-          </p>
+      <header className="studio-heading conference-studio-header">
+        <div className="conference-studio-header-copy">
+          <span className="conference-brand-mark" aria-hidden="true">BC</span>
+          <div>
+            <span className="studio-eyebrow">BRIDE CITY CONNECT V2</span>
+            <h1>{selectedConference?.title || 'Conference Studio'}</h1>
+          </div>
         </div>
-        <span className="studio-status">
-          Studio preview — Not connected
-        </span>
-      </div>
+        <div className="conference-studio-header-actions">
+          <span
+            className={`studio-status ${
+              mediaConnectionStatus === 'Connected' ? 'is-connected' : ''
+            }`}
+            role="status"
+          >
+            <span className="conference-status-indicator" aria-hidden="true" />
+            {mediaConnectionStatus}
+          </span>
+        </div>
+      </header>
 
       <div className="studio-layout">
         <div className="studio-main">
@@ -209,21 +244,11 @@ export default function ConferenceStudio() {
               key={`live-${selectedConference?.id ?? 'no-conference'}`}
               roomId={selectedConference?.id ?? ''}
             onParticipantsChange={setLiveParticipants}
+            onConnectionStatusChange={setMediaConnectionStatus}
+            detailsPanelOpen={detailsPanelOpen}
             broadcastSessionId={preparedTvSessionId}
             enableBroadcastPreparation
             />
-
-          <div className="studio-moderator-preview">
-            <ConferencePermissionStatus />
-            <ModeratorControls
-              roomId={selectedConference?.id ?? ''}
-              participants={liveParticipants}
-            />
-            <WaitingParticipants
-              key={selectedConference?.id ?? 'no-conference'}
-              roomId={selectedConference?.id ?? ''}
-            />
-          </div>
 
           <ProgrammeBrowser
             selectedRoomId={selectedConference?.id ?? ''}
@@ -239,6 +264,7 @@ export default function ConferenceStudio() {
             onSelectConference={conference => {
               if (selectedConference?.id !== conference.id) {
                 setPreparedTvSessionId(null)
+                setMediaConnectionStatus('Not connected')
               }
               setSelectedConference(conference)
               setOpenMessage('')
@@ -285,7 +311,16 @@ export default function ConferenceStudio() {
           </div>
         </div>
 
-        <aside className="studio-sidebar studio-split-sidebar">
+        <aside
+          className={`studio-sidebar studio-split-sidebar ${
+            participantPanelOpen || chatPanelOpen || detailsPanelOpen
+              ? 'is-open' : ''
+          } ${participantPanelOpen ? 'is-participants-open' : ''} ${
+            chatPanelOpen ? 'is-chat-open' : ''
+          } ${detailsPanelOpen ? 'is-details-open' : ''
+          }`}
+          aria-label="Conference side panels"
+        >
           <section className="studio-participants-panel"
                    id="conference-participants"
                    aria-label="Conference participants">
@@ -294,7 +329,28 @@ export default function ConferenceStudio() {
               <span aria-live="polite">
                 {liveParticipants.length} connected
               </span>
+              <button
+                type="button"
+                className="conference-panel-close"
+                aria-label="Close participants panel"
+                onClick={() => setParticipantPanelOpen(false)}
+              >
+                ×
+              </button>
             </div>
+            {participantPanelOpen && (
+              <div className="conference-moderator-panel">
+                <ConferencePermissionStatus />
+                <ModeratorControls
+                  roomId={selectedConference?.id ?? ''}
+                  participants={liveParticipants}
+                />
+                <WaitingParticipants
+                  key={selectedConference?.id ?? 'no-conference'}
+                  roomId={selectedConference?.id ?? ''}
+                />
+              </div>
+            )}
             <div className="studio-split-body">
               {liveParticipants.length === 0 ? (
                 <div className="studio-empty">
@@ -332,6 +388,14 @@ export default function ConferenceStudio() {
             <div className="studio-split-heading">
               <h3>Discussion</h3>
               <span>Chat</span>
+              <button
+                type="button"
+                className="conference-panel-close"
+                aria-label="Close discussion panel"
+                onClick={() => setChatPanelOpen(false)}
+              >
+                ×
+              </button>
             </div>
             <div className="studio-split-body">
               <div className="studio-empty">
@@ -352,7 +416,11 @@ export default function ConferenceStudio() {
           </section>
 
           <details className="studio-details-drawer"
-                   id="conference-programme-details">
+                   id="conference-programme-details"
+                   open={detailsPanelOpen}
+                   onToggle={event =>
+                     setDetailsPanelOpen(event.currentTarget.open)
+                   }>
             <summary>Programme details</summary>
             <p>
               {selectedConference

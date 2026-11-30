@@ -1,5 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { apiPath } from '../app-paths';
+import {
+  formatProgrammeDate,
+  localInputToProgrammeIso,
+  programmeDateToLocalInput
+} from './timezone';
 
 type Fields = {
   title: string;
@@ -66,23 +71,6 @@ type ProgrammePagination = {
   hasMore: boolean;
 };
 
-function localDateTime(value: string): string {
-  const date = new Date(value);
-  if (!Number.isFinite(date.getTime())) return '';
-
-  const offset = date.getTimezoneOffset() * 60000;
-  return new Date(date.getTime() - offset)
-    .toISOString()
-    .slice(0, 16);
-}
-
-function formatDate(value: string): string {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? 'Schedule unavailable'
-    : date.toLocaleString();
-}
-
 function scheduleClassification(programme: Programme): string {
   const start = new Date(programme.startsAt).getTime();
   const end = new Date(programme.endsAt).getTime();
@@ -141,10 +129,7 @@ export function ProgrammeManagement({
   function change<K extends keyof Fields>(key: K, value: Fields[K]) {
     setFields(previous => ({
       ...previous,
-      [key]: value,
-      ...((key === 'startsAt' || key === 'endsAt')
-        ? { timezone: browserTimezone }
-        : {})
+      [key]: value
     }));
   }
 
@@ -264,8 +249,8 @@ export function ProgrammeManagement({
       title: draft.title,
       description: draft.description || '',
       category: draft.category || '',
-      startsAt: localDateTime(draft.startsAt),
-      endsAt: localDateTime(draft.endsAt),
+      startsAt: programmeDateToLocalInput(draft.startsAt, draft.timezone),
+      endsAt: programmeDateToLocalInput(draft.endsAt, draft.timezone),
       timezone: draft.timezone,
       capacity: draft.capacity == null
         ? '' : String(draft.capacity),
@@ -286,8 +271,8 @@ export function ProgrammeManagement({
       title: programme.title,
       description: programme.description || '',
       category: programme.category || '',
-      startsAt: localDateTime(programme.startsAt),
-      endsAt: localDateTime(programme.endsAt),
+      startsAt: programmeDateToLocalInput(programme.startsAt, programme.timezone),
+      endsAt: programmeDateToLocalInput(programme.endsAt, programme.timezone),
       timezone: programme.timezone,
       capacity: programme.capacity == null
         ? '' : String(programme.capacity),
@@ -516,8 +501,8 @@ export function ProgrammeManagement({
     setNotice('');
     setError('');
 
-    const start = new Date(fields.startsAt);
-    const end = new Date(fields.endsAt);
+    const start = localInputToProgrammeIso(fields.startsAt, fields.timezone);
+    const end = localInputToProgrammeIso(fields.endsAt, fields.timezone);
     const title = fields.title.trim();
 
     if (title.length < 3 || title.length > 200) {
@@ -811,8 +796,8 @@ export function ProgrammeManagement({
                     <span className="programme-record-label">Schedule: {scheduleClassification(programme)}</span>
                     {programme.sessions.map(session => (
                         <span className="programme-record-label" key={session.id}>
-                          Session status: {session.status} · {formatDate(session.startsAt)}
-                          {' – '}{formatDate(session.endsAt)}
+                          Session status: {session.status} · {formatProgrammeDate(session.startsAt, programme.timezone)}
+                          {' – '}{formatProgrammeDate(session.endsAt, programme.timezone)}
                         </span>
                     ))}
                       {programme.sessions.flatMap(session =>
@@ -820,15 +805,15 @@ export function ProgrammeManagement({
                           <span className="programme-record-label" key={room.id}>
                             Conference room status: {room.status}
                             {room.openedAt
-                              ? ` · Opened ${formatDate(room.openedAt)}`
+                              ? ` · Opened ${formatProgrammeDate(room.openedAt, programme.timezone)}`
                               : ''}
                             {room.endedAt
-                              ? ` · Ended ${formatDate(room.endedAt)}`
+                              ? ` · Ended ${formatProgrammeDate(room.endedAt, programme.timezone)}`
                               : ''}
                           </span>
                         ))
                       )}
-                    <span>{formatDate(programme.startsAt)} – {formatDate(programme.endsAt)} · {programme.timezone}</span>
+                    <span>{formatProgrammeDate(programme.startsAt, programme.timezone)} – {formatProgrammeDate(programme.endsAt, programme.timezone)} · {programme.timezone}</span>
                   </div>
                     <div className="programme-record-actions">
                       {programme.status === 'draft' && (
@@ -971,8 +956,8 @@ export function ProgrammeManagement({
 
       {showProgrammeForm && (
         <p>
-          Date/time fields use your browser timezone ({browserTimezone}).
-          The stored programme timezone is retained unless a date field changes.
+          Date/time fields use the programme timezone ({fields.timezone || browserTimezone}).
+          Browser timezone changes do not alter the stored programme schedule.
         </p>
       )}
 

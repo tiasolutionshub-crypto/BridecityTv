@@ -1,5 +1,6 @@
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import { randomUUID } from 'node:crypto';
+import type { PoolClient } from 'pg';
 
 import { db } from './database';
 import { SESSION_COOKIE_NAME } from './session-cookie';
@@ -12,6 +13,7 @@ import { withConferenceDatabaseContext } from './conference-db-context';
 
 type RoomParams = { roomId: string };
 type InteractionParams = RoomParams & { interactionId: string };
+type InteractionAction = 'open' | 'close' | 'publish' | 'cancel';
 type CreateBody = {
   kind?: 'vote' | 'judging';
   responseMode?: 'single_choice' | 'multiple_choice' | 'score';
@@ -54,7 +56,7 @@ function failureResponse(
 
 async function withIdentity<T>(
   identity: { admissionId: string | null; userId: string | null },
-  operation: (client: Awaited<ReturnType<typeof db.connect>>) => Promise<T>
+  operation: (client: PoolClient) => Promise<T>
 ): Promise<T> {
   const client = await db.connect();
   try {
@@ -62,6 +64,13 @@ async function withIdentity<T>(
   } finally {
     client.release();
   }
+}
+
+function isInteractionAction(action: string): action is InteractionAction {
+  return action === 'open' ||
+    action === 'close' ||
+    action === 'publish' ||
+    action === 'cancel';
 }
 
 async function admittedIdentity(
@@ -164,6 +173,7 @@ export function registerConferenceInteractionRoutes(app: FastifyInstance): void 
         ) {
           return reply.code(400).send({ status: 'error', message: 'Invalid interaction request' });
         }
+        const title = body.title.trim();
         if (
           body.kind === 'vote' &&
           (body.responseMode !== 'single_choice' && body.responseMode !== 'multiple_choice')
@@ -217,7 +227,7 @@ export function registerConferenceInteractionRoutes(app: FastifyInstance): void 
               body.responseMode,
               body.anonymityMode === 'anonymous' ? 'anonymous' : 'named',
               body.resultVisibility ?? 'hidden',
-              body.title.trim(),
+              title,
               typeof body.instructions === 'string' ? body.instructions : null,
               body.kind === 'vote' ? JSON.stringify(body.choices) : null,
               body.kind === 'judging' ? JSON.stringify(body.criteria) : null
@@ -297,7 +307,7 @@ export function registerConferenceInteractionRoutes(app: FastifyInstance): void 
     }
   );
 
-  app.post<{ Params: InteractionParams }>(
+  app.post<{ Params: InteractionParams & { action: string } }>(
     '/api/v1/conferences/:roomId/interactions/:interactionId/:action',
     {
       onRequest: app.csrfProtection,
@@ -305,8 +315,8 @@ export function registerConferenceInteractionRoutes(app: FastifyInstance): void 
     },
     async (request, reply) => {
       reply.header('Cache-Control', 'no-store');
-      const action = (request.params as InteractionParams & { action: string }).action;
-      if (!['open', 'close', 'publish', 'cancel'].includes(action)) {
+      const action = request.params.action;
+      if (!isInteractionAction(action)) {
         return reply.code(400).send({ status: 'error', message: 'Invalid interaction action' });
       }
       try {

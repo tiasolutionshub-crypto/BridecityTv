@@ -234,48 +234,58 @@ export default function ModeratorControls({
                 {' · '}Camera: {person.cameraEnabled ? 'Allowed' : 'Restricted'}
                 {' · '}Screen sharing: {person.screenSharingEnabled ? 'Allowed' : 'Restricted'}
               </span>
-              <button
-                type="button"
-                disabled={Boolean(busyMicrophoneId || busyMediaId || busyRemovalId)}
-                onClick={() => void toggleParticipantMicrophone(person)}
-              >
-                {busyMicrophoneId === person.admissionId
-                  ? 'Updating...'
-                  : person.microphoneEnabled
-                    ? 'Mute'
-                    : 'Allow microphone'}
-              </button>
-              <button
-                type="button"
-                disabled={Boolean(busyMicrophoneId || busyMediaId || busyRemovalId)}
-                onClick={() => void toggleParticipantMedia(person, 'camera')}
-              >
-                {busyMediaId === `${person.admissionId}:camera`
-                  ? 'Updating...'
-                  : person.cameraEnabled
-                    ? 'Restrict camera'
-                    : 'Allow camera'}
-              </button>
-              <button
-                type="button"
-                disabled={Boolean(busyMicrophoneId || busyMediaId || busyRemovalId)}
-                onClick={() => void toggleParticipantMedia(person, 'screenShare')}
-              >
-                {busyMediaId === `${person.admissionId}:screenShare`
-                  ? 'Updating...'
-                  : person.screenSharingEnabled
-                    ? 'Restrict screen sharing'
-                    : 'Allow screen sharing'}
-              </button>
-              <button
-                type="button"
-                disabled={Boolean(busyMicrophoneId || busyMediaId || busyRemovalId)}
-                onClick={() => void removeParticipant(person)}
-              >
-                {busyRemovalId === person.admissionId
-                  ? 'Removing...'
-                  : 'Remove participant'}
-              </button>
+              <details className="participant-context-menu">
+                <summary
+                  aria-label={`Actions for ${person.displayName}`}
+                  title={`Actions for ${person.displayName}`}
+                >
+                  •••
+                </summary>
+                <div className="participant-context-actions">
+                  <button
+                    type="button"
+                    disabled={Boolean(busyMicrophoneId || busyMediaId || busyRemovalId)}
+                    onClick={() => void toggleParticipantMicrophone(person)}
+                  >
+                    {busyMicrophoneId === person.admissionId
+                      ? 'Updating...'
+                      : person.microphoneEnabled
+                        ? 'Mute'
+                        : 'Allow microphone'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={Boolean(busyMicrophoneId || busyMediaId || busyRemovalId)}
+                    onClick={() => void toggleParticipantMedia(person, 'camera')}
+                  >
+                    {busyMediaId === `${person.admissionId}:camera`
+                      ? 'Updating...'
+                      : person.cameraEnabled
+                        ? 'Restrict camera'
+                        : 'Allow camera'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={Boolean(busyMicrophoneId || busyMediaId || busyRemovalId)}
+                    onClick={() => void toggleParticipantMedia(person, 'screenShare')}
+                  >
+                    {busyMediaId === `${person.admissionId}:screenShare`
+                      ? 'Updating...'
+                      : person.screenSharingEnabled
+                        ? 'Restrict screen sharing'
+                        : 'Allow screen sharing'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={Boolean(busyMicrophoneId || busyMediaId || busyRemovalId)}
+                    onClick={() => void removeParticipant(person)}
+                  >
+                    {busyRemovalId === person.admissionId
+                      ? 'Removing...'
+                      : 'Remove participant'}
+                  </button>
+                </div>
+              </details>
             </li>
           ))}
         </ul>

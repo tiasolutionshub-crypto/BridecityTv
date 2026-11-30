@@ -300,7 +300,7 @@ function App() {
     setNotice('')
 
     if (newPassword.length < 8 || newPassword.length > 128) {
-      setError('Password must contain 12–128 characters.')
+      setError('Password must contain 8–128 characters.')
       return
     }
 
@@ -696,7 +696,7 @@ function App() {
           <section className="placeholder-section">
             <span className="eyebrow">SECURE ACCOUNT RECOVERY</span>
             <h1>Reset Password</h1>
-            <p>Choose a new password containing 12–128 characters.</p>
+            <p>Choose a new password containing 8–128 characters.</p>
 
             <form onSubmit={(event) => void handleResetPassword(event)}
               style={{ maxWidth: 390, width: '100%', margin: '24px auto',

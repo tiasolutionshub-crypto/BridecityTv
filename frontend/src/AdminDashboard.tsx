@@ -291,17 +291,28 @@ export default function AdminDashboard({ currentUserId }: { currentUserId: strin
     if (!role || user.id === currentUserId) return
     const assigned = user.roles.includes(role)
     const action = assigned ? 'revoke' : 'approve'
+    const applicationDisclosure =
+      !assigned && role === 'approved_moderator'
+        ? ' If a pending moderator application exists, assigning this role will also approve it and record you as the reviewer.'
+        : ''
     const confirmation = assigned
       ? `Revoke ${role.replaceAll('_', ' ')} from ${user.displayName}?`
-      : `Assign ${role.replaceAll('_', ' ')} to ${user.displayName}?`
+      : `Assign ${role.replaceAll('_', ' ')} to ${user.displayName}?${applicationDisclosure}`
     if (!window.confirm(confirmation)) return
 
     setBusyUserId(user.id)
     setOperationError('')
     setNotice('')
     try {
-      await postJson(`admin/users/${encodeURIComponent(user.id)}/roles`, { role, action })
-      showSuccess(`${role.replaceAll('_', ' ')} ${assigned ? 'revoked from' : 'assigned to'} ${user.displayName}.`)
+      const response = await postJson<
+        ApiEnvelope & {
+          result?: { applicationResolved?: boolean }
+        }
+      >(`admin/users/${encodeURIComponent(user.id)}/roles`, { role, action })
+      const applicationNotice = response.result?.applicationResolved
+        ? ' The pending moderator application was also approved.'
+        : ''
+      showSuccess(`${role.replaceAll('_', ' ')} ${assigned ? 'revoked from' : 'assigned to'} ${user.displayName}.${applicationNotice}`)
       setRefreshKey(value => value + 1)
     } catch (error) {
       showError(error)

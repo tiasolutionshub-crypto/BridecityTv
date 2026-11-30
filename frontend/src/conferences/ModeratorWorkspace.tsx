@@ -5,6 +5,7 @@ import {
   type ProgrammeOverviewState
 } from './ProgrammeManagement'
 import InvitationManagement from './InvitationManagement'
+import { formatProgrammeDate } from './timezone'
 import './ModeratorWorkspace.css'
 
 type VisibleConference = {
@@ -31,13 +32,6 @@ function programmeTimeView(
   if (now < start) return 'upcoming'
   if (now > end) return 'completed'
   return 'in-progress'
-}
-
-function formatDate(value: string): string {
-  const date = new Date(value)
-  return Number.isNaN(date.getTime())
-    ? 'Schedule unavailable'
-    : date.toLocaleString()
 }
 
 function errorMessage(error: unknown, fallback: string): string {
@@ -232,7 +226,7 @@ export default function ModeratorWorkspace({
                       <span className="moderator-record-status">Session: {conference.sessionStatus}</span>
                       <span className="moderator-record-status">Room: {conference.status}</span>
                     </div>
-                    <span>{formatDate(conference.startsAt)} – {formatDate(conference.endsAt)} · {conference.timezone || 'programme time zone'}</span>
+                    <span>{formatProgrammeDate(conference.startsAt, conference.timezone)} – {formatProgrammeDate(conference.endsAt, conference.timezone)} · {conference.timezone || 'programme time zone'}</span>
                   </li>
                 ))}
               </ul>

@@ -154,6 +154,8 @@ export async function changePlatformRole(
         [targetId, role, actorId]
       );
 
+      let applicationResolved = false;
+
       if (result.rowCount === 1) {
         await recordAdministrativeAudit(client, {
           actorId,
@@ -167,6 +169,56 @@ export async function changePlatformRole(
             roleRecordId: result.rows[0].id
           }
         });
+
+        if (role === 'approved_moderator') {
+          const pendingApplication =
+            await client.query<{ id: string }>(
+              `SELECT id
+               FROM public.moderator_applications
+               WHERE applicant_id = $1
+                 AND status = 'pending'
+               FOR UPDATE`,
+              [targetId]
+            );
+          const application = pendingApplication.rows[0];
+
+          if (application) {
+            const decisionNote =
+              'Approved via direct moderator role assignment.';
+            const applicationResult = await client.query(
+              `UPDATE public.moderator_applications
+               SET status = 'approved',
+                   reviewed_by = $2,
+                   reviewed_at = NOW(),
+                   decision_note = $3
+               WHERE id = $1
+                 AND status = 'pending'
+               RETURNING id`,
+              [application.id, actorId, decisionNote]
+            );
+
+            if (applicationResult.rowCount !== 1) {
+              throw new AdminRoleError(
+                409,
+                'Moderator application changed before it could be approved'
+              );
+            }
+
+            await recordAdministrativeAudit(client, {
+              actorId,
+              action: 'admin.moderator.approved',
+              resourceType: 'moderator_application',
+              resourceId: application.id,
+              details: {
+                applicantId: targetId,
+                decisionNote,
+                decisionSource: 'direct_role_assignment',
+                roleRecordId: result.rows[0].id
+              }
+            });
+            applicationResolved = true;
+          }
+        }
       }
 
       await client.query('COMMIT');
@@ -175,7 +227,8 @@ export async function changePlatformRole(
         action,
         role,
         userId: targetId,
-        changed: result.rowCount === 1
+        changed: result.rowCount === 1,
+        applicationResolved
       };
     }
 
@@ -210,7 +263,8 @@ export async function changePlatformRole(
       action,
       role,
       userId: targetId,
-      changed: result.rowCount === 1
+      changed: result.rowCount === 1,
+      applicationResolved: false
     };
 
   } catch (error) {

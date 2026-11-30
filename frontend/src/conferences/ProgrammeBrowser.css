@@ -1,0 +1,124 @@
+.programme-browser {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #3b475b;
+  border-radius: 12px;
+  background: #1c1c1f;
+  color: #f0f4fb;
+}
+
+.programme-browser > h3 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.programme-browser > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.programme-browser li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #3b475b;
+  border-radius: 10px;
+  background: #242d3c;
+}
+
+.programme-browser li > strong {
+  color: #f8fafc;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.programme-browser li p {
+  margin: 0;
+  color: #b7c2d2;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.programme-browser li > div {
+  width: 100%;
+}
+
+.programme-browser button {
+  min-height: 38px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #46546b;
+  border-radius: 7px;
+  background: #354258;
+  color: #f0f4fb;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.programme-browser button:hover:not(:disabled) {
+  background: #486184;
+}
+
+.programme-browser button[aria-pressed="true"] {
+  border-color: #4b8ff5;
+  background: #315d9f;
+}
+
+.programme-browser button:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.programme-browser form {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.programme-browser form label {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.programme-browser input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #526078;
+  border-radius: 7px;
+  background: #171d28;
+  color: #f8fafc;
+}
+
+.programme-browser [role="alert"] {
+  padding: 10px 12px;
+  border: 1px solid #8e3f4b;
+  border-radius: 8px;
+  background: #3a2026;
+  color: #ffd5db;
+}
+
+@media (max-width: 600px) {
+  .programme-browser {
+    padding: 14px;
+  }
+
+  .programme-browser li {
+    padding: 12px;
+  }
+}

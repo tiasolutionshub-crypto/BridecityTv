@@ -1,0 +1,969 @@
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-workspace {
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid #34445d;
+  border-radius: 14px;
+  background: #10233f;
+  color: #f8fafc;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-header {
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-header span {
+  color: #e7c56e;
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-header h2 {
+  margin: 5px 0;
+  color: #f8fafc;
+  font-size: 18px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-header p {
+  margin: 0;
+  color: #bdc9da;
+  font-size: 12px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-header strong {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #173c2c;
+  color: #70d59e;
+  font-size: 10px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-monitors {
+  gap: 12px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-monitor {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-monitor h3 {
+  margin: 0 0 7px;
+  color: #d7d7de;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-screen {
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #379c72;
+  border-radius: 7px;
+  background: #0b1424;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-monitor:last-child .bcc-director-screen {
+  border-color: #c84a57;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-monitor video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-monitor p {
+  margin: 6px 0 0;
+  color: #aeb3bd;
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-workspace > section[aria-label="Conference TV Session Preparation"] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 12px;
+  padding: 10px 0;
+  border-top: 1px solid #34445d;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-workspace > section[aria-label="Conference TV Session Preparation"] h3 {
+  width: 100%;
+  margin: 0;
+  color: #dce5f2;
+  font-size: 10px;
+  letter-spacing: .04em;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-workspace > section[aria-label="Conference TV Session Preparation"] p {
+  flex: 1 1 260px;
+  margin: 0;
+  color: #b7b7bf;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-workspace button {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #46546b;
+  border-radius: 7px;
+  background: #354258;
+  color: #f4f4f6;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-workspace button:hover:not(:disabled) {
+  background: #486184;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-workspace button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom {
+  gap: 12px;
+  margin-top: 0;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom section {
+  min-width: 0;
+  padding: 12px;
+  border-color: #34445d;
+  border-radius: 9px;
+  background: #0b1a2e;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom h3,
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom h4 {
+  color: #e2e8f0;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom p,
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom li {
+  color: #bdc9da;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom ul {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid #34445d;
+  border-radius: 7px;
+  background: #17253a;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-bottom li strong {
+  color: #ffffff;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-field {
+  color: #dce5f2;
+  font-size: 11px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-field select {
+  width: 100%;
+  min-height: 36px;
+  color: #f8fafc;
+  background: #0b1424;
+  border-color: #465a78;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-director-workspace hr {
+  border: 0;
+  border-top: 1px solid #34445d;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-room {
+  padding: 18px;
+  border-color: #34445d;
+  border-radius: 14px;
+  background: #10233f;
+  color: #f8fafc;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-room h2 {
+  color: #f8fafc;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-room > p[role="status"] {
+  color: #bdc9da;
+}
+
+.conference-studio .bcc-live-room-heading {
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.conference-studio .bcc-live-room-heading h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.conference-studio .bcc-live-room-heading [role="status"] {
+  margin: 0;
+  color: #bdc9da;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-stage > div {
+  padding: 12px;
+  border: 1px solid #34445d;
+  border-radius: 10px;
+  background: #17253a;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-stage h3 {
+  color: #dce5f2;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-stage > div:first-child video {
+  border: 1px solid #3b475b;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-stage > div:last-child > div:empty {
+  display: grid;
+  min-height: 130px;
+  place-items: center;
+  border: 1px dashed #465a78;
+  border-radius: 8px;
+  color: #bdc9da;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-stage > div:last-child > div:empty::after {
+  content: "Participants will appear here when they join";
+  padding: 16px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-toolbar {
+  border-color: #34445d;
+  background: #17253a;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-toolbar button {
+  min-width: 0;
+  border-color: #465a78;
+  background: #253650;
+  color: #f8fafc;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-toolbar button:hover:not(:disabled) {
+  background: #344963;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-control-dock {
+  position: fixed;
+  right: auto;
+  bottom: 12px;
+  left: 50%;
+  z-index: 40;
+  width: min(940px, calc(100vw - 32px));
+  transform: translateX(-50%);
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-toolbar {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  justify-content: stretch;
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid #465a78;
+  border-radius: 14px;
+  background: rgba(16, 35, 63, .97);
+  box-shadow: 0 16px 38px rgba(2, 6, 23, .42);
+  backdrop-filter: blur(14px);
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-toolbar button {
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 10px;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-toolbar button:hover:not(:disabled) {
+  border-color: #526887;
+  background: #243b5b;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-toolbar button[aria-pressed="true"] {
+  border-color: rgba(217, 179, 106, .75);
+  background: #263d5c;
+  color: #f5d992;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-live-toolbar button:focus-visible,
+.conference-studio.conference-landscape:not(.member-conference)
+  .bcc-view-controls button:focus-visible,
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-sidebar button:focus-visible,
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-sidebar summary:focus-visible {
+  outline: 3px solid #f4cf77;
+  outline-offset: 2px;
+}
+
+.conference-studio .bcc-toolbar-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto 2px;
+}
+
+.conference-studio .bcc-toolbar-state {
+  color: #bdc9da;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.conference-studio .bcc-live-toolbar .bcc-toolbar-primary {
+  background: #d9b36a;
+  color: #142a4d;
+}
+
+.conference-studio .bcc-live-toolbar .bcc-toolbar-danger {
+  border-color: rgba(248, 113, 113, .45);
+  background: #7f1d2d;
+  color: #ffffff;
+}
+
+.conference-studio .bcc-live-toolbar button:disabled {
+  opacity: .48;
+}
+
+.conference-studio .bcc-toolbar-more {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  display: grid;
+  gap: 12px;
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(62dvh, 560px);
+  padding: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #465a78;
+  border-radius: 14px;
+  background: #10233f;
+  color: #f8fafc;
+  box-shadow: 0 18px 48px rgba(2, 6, 23, .48);
+}
+
+.conference-studio .bcc-toolbar-more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.conference-studio .bcc-toolbar-more-actions button,
+.conference-studio .bcc-toolbar-more button,
+.conference-studio .bcc-toolbar-more select {
+  min-height: 38px;
+  padding: 8px 11px;
+  border: 1px solid #465a78;
+  border-radius: 8px;
+  background: #1b3555;
+  color: #f8fafc;
+  font: inherit;
+}
+
+.conference-studio .bcc-toolbar-more button:hover:not(:disabled) {
+  background: #29486d;
+}
+
+.conference-studio .bcc-toolbar-more button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.conference-studio .bcc-tv-consent-panel,
+.conference-studio .bcc-tv-reporter-station,
+.conference-studio .bcc-tv-selection-panel {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #465a78;
+  border-radius: 10px;
+  background: #132844;
+  color: #e2e8f0;
+}
+
+.conference-studio .bcc-tv-selection-panel {
+  margin-bottom: 12px;
+  background: #0e2038;
+}
+
+.conference-studio .bcc-tv-reporter-station {
+  background: #0b1a2e;
+}
+
+.conference-studio .bcc-toolbar-more p,
+.conference-studio .bcc-toolbar-more label {
+  color: #dce5f2;
+  line-height: 1.5;
+}
+
+.conference-studio .bcc-toolbar-more h3,
+.conference-studio .bcc-toolbar-more h4,
+.conference-studio .bcc-toolbar-more strong {
+  color: #f5d992;
+}
+
+.conference-studio .bcc-toolbar-more input[type="range"] {
+  accent-color: #d9b36a;
+}
+
+.conference-studio .studio-sidebar {
+  scrollbar-color: #536a88 #14243a;
+  scrollbar-width: thin;
+}
+
+.conference-studio .studio-sidebar.is-open {
+  min-height: 260px;
+}
+
+.conference-studio .studio-details-drawer {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-director-workspace {
+    padding: 14px;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-director-monitors,
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-director-bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-live-stage > div:last-child > div {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-director-workspace > section[aria-label="Conference TV Session Preparation"] {
+    align-items: stretch;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-director-workspace > section[aria-label="Conference TV Session Preparation"] button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Professional conference workspace shell */
+.conference-studio.conference-landscape:not(.member-conference) {
+  display: block;
+  width: min(calc(100% - 24px), 1800px);
+  height: auto;
+  min-height: calc(100svh - 24px);
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  overflow: visible;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .conference-navigation-rail {
+  display: none;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .conference-landscape-workspace {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  background: #0f172a;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .conference-studio-header {
+  min-height: 74px;
+  margin: 0;
+  padding: 14px 18px;
+  border: 0;
+  border-bottom: 1px solid #34445d;
+  border-radius: 0;
+  background: linear-gradient(105deg, #10233f, #1f3f69);
+  box-shadow: none;
+}
+
+.conference-studio-header-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.conference-brand-mark {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(217, 179, 106, .72);
+  border-radius: 12px;
+  background: #d9b36a;
+  color: #142a4d;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -.05em;
+}
+
+.conference-studio-header-copy > div {
+  min-width: 0;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .conference-studio-header-copy h1 {
+  max-width: 70vw;
+  margin: 3px 0 0;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: clamp(18px, 2vw, 26px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conference-studio-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .conference-studio-header-actions .studio-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #465a78;
+  border-radius: 999px;
+  background: #132844;
+  color: #dce5f2;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.conference-status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .conference-studio-header-actions .studio-status.is-connected
+  .conference-status-indicator {
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, .15);
+}
+
+.conference-studio.conference-landscape:not(.member-conference) .studio-layout {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  padding: 12px;
+  background: #111827;
+  gap: 12px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference) .studio-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  padding-bottom: 112px;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-main > .bcc-live-room {
+  order: 1;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-main > .studio-moderator-preview,
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-main > .bcc-director-workspace,
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-main > [class*="media"] {
+  order: 2;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-main > .bcc-director-workspace {
+  order: 3;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-main > .studio-moderator-preview {
+  order: 4;
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-main > .programme-browser,
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-main > .studio-information {
+  order: 5;
+}
+
+.conference-studio.conference-landscape:not(.member-conference) .studio-sidebar {
+  position: sticky;
+  top: 12px;
+  display: none;
+  flex-direction: column;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #34445d;
+  border-radius: 12px;
+  background: #1c2a40;
+  box-shadow: 0 18px 44px rgba(2,6,23,.32);
+}
+
+.conference-studio.conference-landscape:not(.member-conference)
+  .studio-sidebar.is-open {
+  display: flex;
+  align-self: start;
+  width: 340px;
+}
+
+.conference-studio .studio-split-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #34445d;
+  color: #f8fafc;
+}
+
+.conference-studio .studio-split-heading h3 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.conference-studio .conference-panel-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #475569;
+  border-radius: 7px;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 18px;
+}
+
+.conference-moderator-panel {
+  max-height: none;
+  overflow: visible;
+  border-bottom: 1px solid #34445d;
+  background: #17253a;
+  color: #e2e8f0;
+}
+
+.conference-moderator-panel .studio-moderator-controls,
+.conference-moderator-panel .waiting-room {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #17253a;
+  color: #e2e8f0;
+}
+
+.conference-studio .studio-participants-panel,
+.conference-studio .studio-discussion-panel {
+  background: #1c2a40;
+  color: #e2e8f0;
+}
+
+.conference-studio .studio-participants-panel .studio-split-body,
+.conference-studio .studio-discussion-panel .studio-split-body {
+  max-height: none;
+  overflow: visible;
+}
+
+.conference-studio .studio-discussion-panel {
+  display: none;
+}
+
+.conference-studio .studio-sidebar.is-chat-open .studio-participants-panel {
+  display: none;
+}
+
+.conference-studio .studio-sidebar.is-chat-open .studio-discussion-panel {
+  display: flex;
+  flex: 1;
+  min-height: 420px;
+}
+
+.conference-studio .studio-sidebar.is-details-open .studio-participants-panel,
+.conference-studio .studio-sidebar.is-details-open .studio-discussion-panel {
+  display: none;
+}
+
+.conference-studio .studio-sidebar.is-details-open .studio-details-drawer {
+  display: block;
+  padding: 14px;
+  color: #e2e8f0;
+}
+
+.conference-studio .studio-details-drawer summary {
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.conference-studio .studio-details-drawer p {
+  color: #bdc9da;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.conference-studio .participant-context-menu {
+  position: relative;
+  margin-left: auto;
+}
+
+.conference-studio .participant-context-menu summary {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #475569;
+  border-radius: 7px;
+  cursor: pointer;
+  list-style: none;
+  color: #cbd5e1;
+}
+
+.conference-studio .participant-context-actions {
+  position: absolute;
+  right: 0;
+  z-index: 30;
+  display: grid;
+  width: 180px;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #111827;
+  box-shadow: 0 12px 28px rgba(2,6,23,.35);
+}
+
+.conference-studio .participant-context-actions button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #e2e8f0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.conference-studio .participant-context-actions button:hover {
+  background: #24344d;
+}
+
+@media (max-width: 1099px) {
+  .conference-studio.conference-landscape:not(.member-conference) {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .studio-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .studio-sidebar.is-open {
+    position: fixed;
+    right: 12px;
+    bottom: 102px;
+    z-index: 50;
+    width: min(360px, calc(100vw - 24px));
+    max-height: calc(100dvh - 124px);
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .studio-main {
+    padding-bottom: 124px;
+  }
+}
+
+@media (max-width: 600px) {
+  .conference-studio.conference-landscape:not(.member-conference) {
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .conference-studio-header {
+    min-height: 64px;
+    padding: 10px;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .conference-studio-header-copy h1 {
+    max-width: 56vw;
+    font-size: 16px;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .conference-studio-header-actions .studio-status {
+    max-width: 112px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .conference-brand-mark {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .studio-layout {
+    padding: 6px 6px 0;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .studio-sidebar.is-open {
+    right: 6px;
+    bottom: 144px;
+    width: calc(100vw - 12px);
+    max-height: calc(100dvh - 160px);
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .studio-main {
+    padding-bottom: 164px;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-control-dock {
+    bottom: 8px;
+    width: calc(100vw - 16px);
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-live-toolbar {
+    grid-template-columns: repeat(auto-fit, minmax(52px, 1fr));
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .conference-studio.conference-landscape:not(.member-conference)
+    .bcc-live-toolbar button {
+    min-height: 54px;
+    font-size: 9px;
+  }
+
+  .conference-studio .bcc-toolbar-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .conference-studio .bcc-toolbar-more {
+    right: -4px;
+    width: calc(100vw - 16px);
+    max-height: min(60dvh, 480px);
+  }
+}
