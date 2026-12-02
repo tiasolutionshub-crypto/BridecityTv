@@ -1,9 +1,9 @@
-import { db } from '../src/database';
+import { db } from '../src/shared/database';
 import {
   activateLocalOperationalRole,
   LocalOperationalRoleError,
   type OperationalRole
-} from '../src/local-operational-role-service';
+} from '../src/features/admin/local-operational-role-service';
 
 function usage(): string {
   return (

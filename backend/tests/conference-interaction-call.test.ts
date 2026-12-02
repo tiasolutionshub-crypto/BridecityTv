@@ -8,11 +8,11 @@ import {
   ConferenceInteractionError,
   type JudgingExercise,
   type VoteExercise
-} from '../src/conference-interaction-service';
+} from '../src/features/conference/conference-interaction-service';
 import {
   transitionConferenceCall,
   ConferenceCallSessionError
-} from '../src/conference-call-session-service';
+} from '../src/features/conference/conference-call-session-service';
 
 test('single-choice and multiple-choice vote submissions are validated', () => {
   const single: VoteExercise = {

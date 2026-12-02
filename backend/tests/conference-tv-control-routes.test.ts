@@ -5,11 +5,11 @@ import cookie from '@fastify/cookie';
 
 import {
   registerConferenceTvControlRoutes
-} from '../src/conference-tv-control-routes';
+} from '../src/features/conference/conference-tv-control-routes';
 import {
   ConferenceTvTransitionClientError
-} from '../src/conference-tv-transition-client';
-import { SESSION_COOKIE_NAME } from '../src/session-cookie';
+} from '../src/features/conference/conference-tv-transition-client';
+import { SESSION_COOKIE_NAME } from '../src/features/auth/session-cookie';
 
 const moderatorId = 'c0e0a68d-14a2-4c36-a7ce-a3d57a4c95ab';
 const roomId = 'd0e0a68d-14a2-4c36-a7ce-a3d57a4c95ab';

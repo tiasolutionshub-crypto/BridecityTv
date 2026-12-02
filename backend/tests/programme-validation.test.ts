@@ -4,7 +4,7 @@ import test from 'node:test';
 import {
   InvalidProgrammeInputError,
   validateProgrammeDraft
-} from '../src/programme-validation';
+} from '../src/features/programme/programme-validation';
 
 function draftWithDates(startsAt: string, endsAt: string) {
   return {

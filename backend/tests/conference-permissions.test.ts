@@ -8,7 +8,7 @@ import {
   hasConferencePermission,
   isVisibleObserverRole,
   type ConferencePermissionContext
-} from '../src/conference-permissions';
+} from '../src/features/conference/conference-permissions';
 
 function context(
   overrides: Partial<ConferencePermissionContext> = {}

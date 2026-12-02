@@ -8,7 +8,7 @@ import test from 'node:test';
 import {
   MediaProcessingError,
   processUploadedMedia
-} from '../src/media-processing';
+} from '../src/features/media/media-processing';
 
 const toolsAvailable =
   spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0 &&

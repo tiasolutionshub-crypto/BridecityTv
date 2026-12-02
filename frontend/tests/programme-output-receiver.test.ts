@@ -3,7 +3,7 @@ import test from 'node:test'
 import {
   getProgrammeOutputReconnectDelay,
   ProgrammeOutputReceiver
-} from '../src/conferences/broadcast/ProgrammeOutputReceiver'
+} from '../src/features/conference/conferences/broadcast/ProgrammeOutputReceiver.ts'
 
 class FakeWebSocket {
   static readonly OPEN = 1

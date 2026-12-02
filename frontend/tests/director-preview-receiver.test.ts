@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { DirectorPreviewReceiver } from '../src/conferences/broadcast/DirectorPreviewReceiver'
+import { DirectorPreviewReceiver } from '../src/features/conference/conferences/broadcast/DirectorPreviewReceiver.ts'
 
 class FakeWebSocket {
   static readonly OPEN = 1

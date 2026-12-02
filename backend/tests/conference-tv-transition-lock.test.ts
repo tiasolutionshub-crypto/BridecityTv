@@ -5,8 +5,8 @@ import {
   ConferenceTvTransitionLockError,
   withConferenceTvOutputLock,
   withConferenceTvTransitionLock
-} from '../src/conference-tv-transition-lock';
-import type { LockClient } from '../src/conference-tv-transition-lock';
+} from '../src/features/conference/conference-tv-transition-lock';
+import type { LockClient } from '../src/features/conference/conference-tv-transition-lock';
 
 const roomId = 'c0e0a68d-14a2-4c36-a7ce-a3d57a4c95ab';
 const anotherRoomId = 'd0e0a68d-14a2-4c36-a7ce-a3d57a4c95ab';

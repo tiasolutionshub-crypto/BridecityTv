@@ -4,15 +4,15 @@ import test from 'node:test';
 import {
   withConferenceDatabaseContext,
   type ConferenceContextClient
-} from '../src/conference-db-context';
+} from '../src/features/conference/conference-db-context';
 
 function createClient(
   failOn?: string
 ): {
   client: ConferenceContextClient;
-  statements: Array<{ text: string; values?: string[] }>;
+  statements: Array<{ text: string; values?: unknown[] }>;
 } {
-  const statements: Array<{ text: string; values?: string[] }> = [];
+  const statements: Array<{ text: string; values?: unknown[] }> = [];
   const client: ConferenceContextClient = {
     async query(text, values) {
       statements.push({ text, values });

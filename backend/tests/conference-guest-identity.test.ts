@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
   signGuestIdentityCookie,
   verifyGuestIdentityCookie
-} from '../src/conference-guest-admission-service';
+} from '../src/features/conference/conference-guest-admission-service';
 
 test('guest identity signing accepts valid signatures and rejects substitutions', () => {
   const secret = 'test-' + 'a'.repeat(32);

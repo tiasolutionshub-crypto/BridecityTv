@@ -4,7 +4,7 @@ import test from 'node:test';
 import {
   ConferenceTvTransitionClientError,
   requestConferenceTvTransition
-} from '../src/conference-tv-transition-client';
+} from '../src/features/conference/conference-tv-transition-client';
 
 const roomId = 'c0e0a68d-14a2-4c36-a7ce-a3d57a4c95ab';
 const sessionId = 'd0e0a68d-14a2-4c36-a7ce-a3d57a4c95ab';

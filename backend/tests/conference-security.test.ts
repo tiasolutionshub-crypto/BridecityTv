@@ -5,14 +5,14 @@ import { TrackSource } from 'livekit-server-sdk';
 import {
   signGuestIdentityCookie,
   verifyGuestIdentityCookie
-} from '../src/conference-guest-admission-service';
-import { isConferenceJoinable } from '../src/conference-join-service';
+} from '../src/features/conference/conference-guest-admission-service';
+import { isConferenceJoinable } from '../src/features/conference/conference-join-service';
 import {
   buildMicrophonePermission,
   buildParticipantMediaPermission,
   applyParticipantMediaPermissionChange,
   type MicrophonePermissionTarget
-} from '../src/conference-microphone-service';
+} from '../src/features/conference/conference-microphone-service';
 
 const guestIdentityId = 'c0e0a68d-14a2-4c36-a7ce-a3d57a4c95ab';
 const cookieSecret = 'test-secret-with-at-least-32-bytes-long';

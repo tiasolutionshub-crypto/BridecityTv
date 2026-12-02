@@ -4,7 +4,7 @@ const { transformSync } = require('esbuild');
 const Module = require('node:module');
 
 const source = fs.readFileSync(
-  'src/verification-resend-service.ts',
+  'src/features/auth/verification-resend-service.ts',
   'utf8'
 );
 

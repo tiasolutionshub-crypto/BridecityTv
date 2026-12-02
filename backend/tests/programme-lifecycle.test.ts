@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import {
   canTransitionProgrammeStatus
-} from '../src/programme-lifecycle-service';
+} from '../src/features/programme/programme-lifecycle-service';
 
 test('programme lifecycle allows only the approved transitions', () => {
   assert.equal(canTransitionProgrammeStatus('draft', 'cancelled'), true);

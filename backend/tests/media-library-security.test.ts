@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { detectContainer } from '../src/media-library-routes';
+import { detectContainer } from '../src/features/media/media-library-routes';
 
 test('media container detection rejects client-only extensions and MIME values', () => {
   assert.equal(

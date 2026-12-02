@@ -1,26 +1,26 @@
-import { registerAdminAuditRoutes } from './admin-audit-routes';
-import { registerModeratorApplicationRoutes } from './moderator-application-routes';
-import { registerAdminAccountRoutes } from './admin-account-routes';
-import { registerAdminRoleRoutes } from './admin-role-routes';
-import { registerAdminRoutes } from './admin-routes';
-import { registerConferenceTvSessionDiscoveryRoutes } from './conference-tv-session-discovery-routes';
-import { registerConferenceParticipantTvConsentRoutes } from './conference-participant-tv-consent-routes';
-import { registerConferenceParticipantTvSelectionRoutes } from './conference-participant-tv-selection-routes';
-import { synchronizeConferenceLifecycle } from './conference-auto-lifecycle';
-import { registerConferenceJoinRoutes } from './conference-join-routes';
-import { registerConferenceGroupMessageRoutes } from './conference-group-message-routes';
-import { registerConferenceInteractionRoutes } from './conference-interaction-routes';
-import { registerConferenceCallRoutes } from './conference-call-routes';
-import { registerMediaLibraryRoutes } from './media-library-routes';
-import { registerConferenceLifecycleRoutes } from './conference-lifecycle-routes';
-import { registerConferenceModerationRoutes } from './conference-moderation-routes';
-import { registerConferenceAdmissionRoutes } from './conference-admission-routes';
-import { registerConferenceGuestAdmissionRoutes } from './conference-guest-admission-routes';
-import { registerProgrammePublicationRoute } from './programme-publish-routes';
-import { registerProgrammeDraftListRoute } from './programme-draft-list-routes';
-import { registerProgrammeMineRoute } from './programme-mine-routes';
-import { registerProgrammeLifecycleRoutes } from './programme-lifecycle-routes';
-import { registerProgrammeScheduleRoutes } from './programme-schedule-routes';
+import { registerAdminAuditRoutes } from './features/admin/admin-audit-routes';
+import { registerModeratorApplicationRoutes } from './features/moderator/moderator-application-routes';
+import { registerAdminAccountRoutes } from './features/admin/admin-account-routes';
+import { registerAdminRoleRoutes } from './features/admin/admin-role-routes';
+import { registerAdminRoutes } from './features/admin/admin-routes';
+import { registerConferenceTvSessionDiscoveryRoutes } from './features/conference/conference-tv-session-discovery-routes';
+import { registerConferenceParticipantTvConsentRoutes } from './features/conference/conference-participant-tv-consent-routes';
+import { registerConferenceParticipantTvSelectionRoutes } from './features/conference/conference-participant-tv-selection-routes';
+import { synchronizeConferenceLifecycle } from './features/conference/conference-auto-lifecycle';
+import { registerConferenceJoinRoutes } from './features/conference/conference-join-routes';
+import { registerConferenceGroupMessageRoutes } from './features/conference/conference-group-message-routes';
+import { registerConferenceInteractionRoutes } from './features/conference/conference-interaction-routes';
+import { registerConferenceCallRoutes } from './features/conference/conference-call-routes';
+import { registerMediaLibraryRoutes } from './features/media/media-library-routes';
+import { registerConferenceLifecycleRoutes } from './features/conference/conference-lifecycle-routes';
+import { registerConferenceModerationRoutes } from './features/conference/conference-moderation-routes';
+import { registerConferenceAdmissionRoutes } from './features/conference/conference-admission-routes';
+import { registerConferenceGuestAdmissionRoutes } from './features/conference/conference-guest-admission-routes';
+import { registerProgrammePublicationRoute } from './features/programme/programme-publish-routes';
+import { registerProgrammeDraftListRoute } from './features/programme/programme-draft-list-routes';
+import { registerProgrammeMineRoute } from './features/programme/programme-mine-routes';
+import { registerProgrammeLifecycleRoutes } from './features/programme/programme-lifecycle-routes';
+import { registerProgrammeScheduleRoutes } from './features/programme/programme-schedule-routes';
 import 'dotenv/config';
 import Fastify from 'fastify';
 import { readFile } from 'node:fs/promises';
@@ -32,36 +32,40 @@ import {
   SESSION_COOKIE_NAME,
   SESSION_COOKIE_OPTIONS,
   SESSION_COOKIE_CLEAR_OPTIONS
-} from './session-cookie';
-import { checkDatabaseConnection, db } from './database';
-import { DuplicateEmailError } from './register-user';
-import { verifyEmailToken } from './email-verification';
-import { resendVerificationEmail } from './verification-resend-service';
-import { loginUser, InvalidLoginError } from './login-service';
-import { validateSession, revokeSession } from './session-service';
+} from './features/auth/session-cookie';
+import { checkDatabaseConnection, db } from './shared/database';
+import {
+  requireConferenceLifecycleDisabled,
+  validateDatabaseConfiguration
+} from './shared/runtime-config';
+import { DuplicateEmailError } from './features/auth/register-user';
+import { verifyEmailToken } from './features/auth/email-verification';
+import { resendVerificationEmail } from './features/auth/verification-resend-service';
+import { loginUser, InvalidLoginError } from './features/auth/login-service';
+import { validateSession, revokeSession } from './features/auth/session-service';
 import {
   registerAndSendVerification,
   VerificationEmailDeliveryError
-} from './registration-service';
+} from './features/auth/registration-service';
 
 import {
   createPasswordResetRequest,
   resetPassword,
   InvalidPasswordResetError,
   InvalidNewPasswordError
-} from './password-recovery';
-import { emailDelivery } from './email-delivery';
-import { registerProgrammeCreationRoute } from './programme-routes';
-import { registerProgrammeEditingRoute } from './programme-edit-routes';
-import { registerConferencePermissionRoute } from './conference-permission-routes';
-import { registerConferenceListRoute } from './conference-list-routes';
-import { registerLiveKitConferenceRoutes } from './livekit-conference-routes';
-import { registerConferenceTvConsentRoutes } from './conference-tv-consent-routes';
-import { registerConferenceTvControlRoutes } from './conference-tv-control-routes';
-import { registerConferenceTvConnectionVerificationRoutes } from './conference-tv-connection-verification-routes';
-import { registerTvDirectorStateRoutes } from './tv-director-state-routes';
-import { registerConferenceTvSessionPreparationRoutes } from './conference-tv-session-preparation-routes';
-import { registerInvitationRoutes } from './invitation-routes';
+} from './features/auth/password-recovery';
+import { emailDelivery } from './features/auth/email-delivery';
+import { registerProgrammeCreationRoute } from './features/programme/programme-routes';
+import { registerProgrammeEditingRoute } from './features/programme/programme-edit-routes';
+import { registerConferencePermissionRoute } from './features/conference/conference-permission-routes';
+import { registerConferenceListRoute } from './features/conference/conference-list-routes';
+import { registerLiveKitConferenceRoutes } from './features/conference/livekit-conference-routes';
+import { registerConferenceTvConsentRoutes } from './features/conference/conference-tv-consent-routes';
+import { registerConferenceTvControlRoutes } from './features/conference/conference-tv-control-routes';
+import { registerConferenceTvConnectionVerificationRoutes } from './features/conference/conference-tv-connection-verification-routes';
+import { registerTvDirectorStateRoutes } from './features/conference/tv-director-state-routes';
+import { registerConferenceTvSessionPreparationRoutes } from './features/conference/conference-tv-session-preparation-routes';
+import { registerInvitationRoutes } from './features/invitation/invitation-routes';
 
 const app = Fastify({
   logger: true,
@@ -767,6 +771,8 @@ const port = Number(process.env.PORT ?? 3100);
 async function start() {
   let poolCloseHookRegistered = false;
   try {
+    validateDatabaseConfiguration();
+    requireConferenceLifecycleDisabled();
     await configureServer();
     app.addHook('onClose', async () => {
       await db.end();

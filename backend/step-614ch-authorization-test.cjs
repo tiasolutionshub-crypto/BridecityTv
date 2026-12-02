@@ -9,7 +9,7 @@ const backend = __dirname;
 
 const servicePath = path.join(
   backend,
-  'src/conference-participant-tv-authorization-service.ts'
+  'src/features/conference/conference-participant-tv-authorization-service.ts'
 );
 
 const originalLoad = Module._load;

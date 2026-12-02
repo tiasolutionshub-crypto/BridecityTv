@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 import {
   callTvDirectorReporter
-} from '../src/tv-director-control-client';
+} from '../src/features/conference/tv-director-control-client';
 
 test('Director live mutations use the global TV output lock', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'bcc-tv-control-'));

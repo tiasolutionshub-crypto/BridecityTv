@@ -3,11 +3,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const validation = fs.readFileSync(
-  'src/registration-validation.ts', 'utf8'
+  'src/features/auth/registration-validation.ts', 'utf8'
 );
 
 const registration = fs.readFileSync(
-  'src/register-user.ts', 'utf8'
+  'src/features/auth/register-user.ts', 'utf8'
 );
 
 const server = fs.readFileSync(
